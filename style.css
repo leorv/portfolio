@@ -187,6 +187,26 @@ ul { list-style: none; }
 .project-tags { margin-top: auto; }
 .project-link { border-top: 1px solid var(--line); margin-top: 19px; padding-top: 15px; }
 
+.project-card-current { grid-template-columns: minmax(0, 1fr); }
+.project-card-current.project-card-featured { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.project-card-current .project-content { min-width: 0; }
+.project-card-current .project-topline { flex-wrap: wrap; gap: 8px 16px; }
+.project-image-product { display: flex; align-items: center; }
+.project-image-product img { height: auto; object-fit: contain; opacity: 1; }
+.project-image-mascots { display: grid; place-items: center; min-height: 230px; padding: 24px; background: radial-gradient(ellipse at center, #193650, #0b1829); }
+.project-image-mascots img { height: 190px; width: 100%; object-fit: contain; opacity: 1; }
+.project-image-finance { display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: 230px; padding: 24px; background: linear-gradient(135deg, #0d3535, #0b1829); }
+.finance-mark { color: var(--green); font-family: var(--mono); font-size: 2rem; line-height: 1; }
+.finance-caption { color: var(--muted-strong); font-size: .9rem; }
+.finance-caption strong { color: var(--text); font-size: 1.25rem; font-weight: 500; }
+.finance-detail { color: var(--green); font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; }
+.project-card-current .project-link { min-height: 44px; }
+
+@media (max-width: 900px) {
+    .project-card-current.project-card-featured { grid-template-columns: minmax(0, 1fr); }
+    .project-image-product { min-height: 0; }
+}
+
 .contact { padding-bottom: 100px; }
 .contact-card { align-items: end; background: linear-gradient(110deg, rgba(13, 39, 57, .95), rgba(22, 25, 57, .78)); border: 1px solid rgba(103, 232, 249, .33); display: grid; gap: 50px; grid-template-columns: 1.1fr .9fr; padding: 55px; position: relative; }
 .contact-card::before { border: 1px solid rgba(167, 139, 250, .5); content: ''; height: 72px; position: absolute; right: 24px; top: 24px; width: 72px; }
@@ -277,4 +297,14 @@ ul { list-style: none; }
     .project-card, .project-card-featured { display: block; }
     .project-image { height: 175px; }
     .project-content { min-height: 270px; }
+}
+
+@media (max-width: 720px) {
+    .project-card-current,
+    .project-card-current.project-card-featured { grid-template-columns: minmax(0, 1fr); }
+    .project-card-current .project-content { padding: 24px; }
+    .project-card-current .project-content p { font-size: .85rem; }
+    .project-image-product { height: auto; min-height: 0; }
+    .project-image-mascots,
+    .project-image-finance { height: auto; min-height: 230px; }
 }

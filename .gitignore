@@ -1,0 +1,12 @@
+# Local scratch and tooling
+.study/
+node_modules/
+*.log
+
+# Local editor / OS files
+.vs/
+.DS_Store
+Thumbs.db
+
+# Personal source material (LinkedIn export, screenshots)
+tmp/

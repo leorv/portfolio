@@ -9,7 +9,6 @@
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const EMAIL = "leonardo_vendramini@hotmail.com";
   const CV_EN = "assets/resume/Leonardo-English.pdf";
   const CV_PT = "assets/resume/Leonardo-PT-BR.pdf";
@@ -337,27 +336,49 @@
   }
 
   /* ----------------------------------------------------------------------
-     Portrait parallax (subtle, pointer only)
+     Portrait drawing: hover to inspect, or use the native range on touch
+     and keyboard. The photo and its filtered copy share the same source.
   ---------------------------------------------------------------------- */
-  const plate = $("[data-tilt]");
-  if (plate && finePointer && !reduceMotion) {
-    let frame = null;
-    let mx = 0;
-    let my = 0;
-    plate.addEventListener("pointermove", (event) => {
-      const rect = plate.getBoundingClientRect();
-      mx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      my = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        plate.style.setProperty("--mx", mx.toFixed(3));
-        plate.style.setProperty("--my", my.toFixed(3));
-        frame = null;
-      });
+  const portrait = $(".portrait-plate");
+  if (portrait) {
+    const control = $(".plate-control", portrait);
+    const readout = $(".plate-readout", portrait);
+    const digits = (n) => String(n).padStart(3, "0");
+    control.hidden = false;
+
+    function scan(level = 50) {
+      const cut = control.valueAsNumber;
+      portrait.style.setProperty("--cut", cut + "%");
+      portrait.style.setProperty("--level", level + "%");
+      readout.textContent = "X " + digits(cut) + " Y " + digits(level);
+      portrait.classList.toggle("is-scanning", cut < 100);
+    }
+
+    function closeScan() {
+      control.value = "100";
+      scan();
+    }
+
+    let pointerLevel = 50;
+    function trackPointer(event) {
+      const rect = control.getBoundingClientRect();
+      pointerLevel = clamp(Math.round(100 * (event.clientY - rect.top) / rect.height), 0, 100);
+      // Range inputs already handle dragging. Only hover needs a manual value.
+      if (event.pointerType === "mouse" && !event.buttons) {
+        control.value = String(100 * (event.clientX - rect.left) / rect.width);
+      }
+      scan(pointerLevel);
+    }
+    control.addEventListener("pointerdown", trackPointer);
+    control.addEventListener("pointermove", trackPointer);
+    control.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") closeScan();
     });
-    plate.addEventListener("pointerleave", () => {
-      plate.style.setProperty("--mx", "0");
-      plate.style.setProperty("--my", "0");
+    control.addEventListener("input", () => scan(pointerLevel));
+    control.addEventListener("blur", closeScan);
+    control.addEventListener("keydown", (event) => {
+      pointerLevel = 50;
+      if (event.key === "Escape") closeScan();
     });
   }
 

@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/img/portrait.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/img/leonardo.webp" fetchpriority="high" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/site.css" />
   <link rel="stylesheet" href="css/sections.css" />
@@ -204,36 +204,81 @@
           </a>
         </div>
 
-        <div class="portrait-plate" data-tilt>
+        <figure class="portrait-plate">
           <div class="plate-head">
-            <span data-i18n="profile-leonardo" class="plate-dot">Profile · Leonardo</span>
-            <span data-i18n="scale-1-1">Scale 1:1</span>
+            <span class="plate-index" data-i18n="fig-01-portrait">Fig. 01 — portrait</span>
+            <span class="plate-signal" aria-hidden="true">
+              <svg viewBox="0 0 64 16" fill="none" stroke="currentColor">
+                <defs>
+                  <path id="signal-trace" d="M0 8h13l3-4 4 8 5-11 5 14 4-7h6l3-3 3 3h18" />
+                </defs>
+                <use href="#signal-trace" opacity=".45" />
+                <use href="#signal-trace" />
+              </svg>
+              200 OK
+            </span>
           </div>
 
-          <figure class="plate-frame">
-            <span class="reg reg-tl" aria-hidden="true"></span>
-            <span class="reg reg-tr" aria-hidden="true"></span>
-            <span class="reg reg-bl" aria-hidden="true"></span>
-            <span class="reg reg-br" aria-hidden="true"></span>
-            <img data-i18n-alt="portrait-alt" src="assets/img/portrait.webp" width="1000" height="1250" alt="Portrait of Leonardo Ruoso Vendramini" fetchpriority="high" decoding="async" />
-            <figcaption>
-              <span data-i18n="full-stack-engineer">
-                <span class="caption-name">Leonardo Ruoso Vendramini</span>
-                Full-stack engineer
-              </span>
-              <span class="caption-right">
-                Marília · BR<br />2026
-              </span>
-            </figcaption>
-          </figure>
+          <div class="plate-frame">
+            <img data-i18n-alt="portrait-alt" src="assets/img/leonardo.webp" width="1122" height="1402" alt="Portrait of Leonardo Ruoso Vendramini" fetchpriority="high" decoding="async" />
+            <div class="plate-drawing" aria-hidden="true">
+              <svg class="plate-filters" width="0" height="0">
+                <filter id="engraving" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+                  <feColorMatrix type="saturate" values="0" result="gray" />
+                  <feGaussianBlur stdDeviation="0.7" />
+                  <feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true" />
+                  <feComposite in2="gray" operator="arithmetic" k2="0.56" k3="0.85" result="lines" />
+                  <feComponentTransfer in="lines">
+                    <feFuncR type="table" tableValues="0.025 0.05 0.12 0.38 0.83 1" />
+                    <feFuncG type="table" tableValues="0.075 0.16 0.35 0.60 0.82 0.96" />
+                    <feFuncB type="table" tableValues="0.08 0.17 0.34 0.54 0.65 0.78" />
+                  </feComponentTransfer>
+                </filter>
+              </svg>
+              <img src="assets/img/leonardo.webp" width="1122" height="1402" alt="" />
+            </div>
 
-          <div class="plate-foot">
-            <span data-i18n="fig-01-portrait">Fig. 01 — portrait</span>
-            <span><b style="color:var(--verdigris);font-weight:500">200 OK</b> · Rev. 2026.12</span>
+            <svg class="plate-plan" aria-hidden="true" viewBox="0 0 400 480" fill="none" stroke="currentColor">
+              <g opacity=".45" stroke-width=".7">
+                <path d="M0 48h80l23-23h85 M400 342h-44l-38-38v-68 M62 402v-88l26-26v-36" />
+                <path d="M32 210A170 170 0 0 1 170 27 M235 27A170 170 0 0 1 370 210" stroke-dasharray="2 5" />
+                <path d="M42 124a172 172 0 0 1 78-85 M356 125a172 172 0 0 1 16 64" />
+                <circle cx="80" cy="48" r="3" />
+                <circle cx="318" cy="236" r="3" />
+                <circle cx="88" cy="252" r="3" />
+              </g>
+              <path d="M10 18h16m-8-8v16 M374 18h16m-8-8v16 M10 462h16m-8-8v16 M374 462h16m-8-8v16" />
+            </svg>
+            <span class="plate-ruler" aria-hidden="true"></span>
+            <svg class="plate-grip" viewBox="0 0 32 34" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M32 1H9L1 9v16l8 8h23" fill="var(--ink-1)" />
+              <path d="m13 13-4 4 4 4m8-8 4 4-4 4m-4-12v16" />
+            </svg>
+            <span class="plate-scan" aria-hidden="true"></span>
+            <input class="plate-control" type="range" min="0" max="100" value="100" step="1" aria-label="Photo percentage, from drawing to photo" data-i18n-aria-label="portrait-control" hidden />
           </div>
 
-          <span data-i18n="available-backend-full-stack" class="plate-chip chip-current"><span class="led" aria-hidden="true"></span> Available — backend &amp; full-stack</span>
-        </div>
+          <figcaption>
+            <div class="plate-title">
+              <span class="caption-name">Leonardo Ruoso Vendramini</span>
+              <span data-i18n="full-stack-engineer">Full-stack engineer</span>
+              <svg class="plate-layers" aria-hidden="true" viewBox="0 0 68 72" fill="none" stroke="currentColor">
+                <path stroke-dasharray="2 3" opacity=".6" d="M34 0v72M4 14v44M64 14v44" />
+                <g id="plate-plane">
+                  <path d="M34 20 64 36 34 52 4 36Z" fill="var(--ink-1)" fill-opacity=".76" />
+                  <path d="M14 31 44 47M24 25 54 41M14 41 44 25M24 47 54 31" opacity=".5" stroke-width=".6" />
+                </g>
+                <use href="#plate-plane" y="10" />
+                <use href="#plate-plane" y="-10" />
+              </svg>
+            </div>
+            <div class="plate-foot">
+              <span class="plate-status" data-i18n="available-backend-full-stack"><span class="status-dot" aria-hidden="true"></span> Available — backend &amp; full-stack</span>
+              <span class="plate-rev" aria-hidden="true"><span>Rev. </span>2026.12</span>
+              <span class="plate-readout" aria-hidden="true"></span>
+            </div>
+          </figcaption>
+        </figure>
       </div>
 
       <div class="hero-foot wrap">

@@ -59,8 +59,12 @@ robots.txt, sitemap.xml
   and `project 1` through `project 4` to access the same studies as the cards.
   Drag the bottom-right grip to resize the terminal or focus it and use the arrow keys.
   Click the grip or press Enter on it to restore the default size.
-- **Editorial details** — sheet rail, progress line, sticky portrait plate, registration
-  marks, reveal-on-scroll; all disabled or simplified under `prefers-reduced-motion`.
+- **Portrait** — move the pointer across the photo or drag on touch to reveal a
+  technical drawing made from the same WebP with an SVG filter. Keyboard users can
+  focus the slider and use the arrow keys, Home for the drawing and End or Escape
+  for the photo. The footer shows the pointer position as percentages.
+- **Editorial details** — sheet rail, progress line and reveal-on-scroll.
+  Motion effects respect `prefers-reduced-motion`.
 
 ## Project evidence
 

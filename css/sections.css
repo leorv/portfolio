@@ -259,11 +259,6 @@
   background: rgba(255, 255, 255, 0.22);
 }
 
-.plate-foot b {
-  color: var(--verdigris);
-  font-weight: 500;
-}
-
 .tl-note {
   margin-top: 14px;
   font-family: var(--font-mono);
@@ -1595,14 +1590,6 @@ body.menu-open {
     gap: 40px;
   }
 
-  .chip-current {
-    right: -8px;
-  }
-
-  .chip-http {
-    left: -8px;
-  }
-
   .systems-grid {
     gap: 32px;
   }
@@ -1629,17 +1616,7 @@ body.menu-open {
   }
 
   .portrait-plate {
-    margin: 0;
-    max-width: 440px;
-  }
-
-  .chip-current {
-    right: -10px;
-    top: 40px;
-  }
-
-  .chip-http {
-    left: -10px;
+    max-width: 360px;
   }
 
   .profile-grid {
@@ -1894,17 +1871,15 @@ body.menu-open {
   }
 
   .portrait-plate {
-    max-width: 260px;
-    margin-inline: auto;
+    --pad: 9px;
+    --foot: 36px;
+    max-width: 330px;
+    font-size: .5625rem;
   }
 
-  .plate-chip {
-    display: none;
-  }
-
-  .plate-frame figcaption {
-    font-size: 0.5rem;
-    padding: 30px 12px 12px;
+  .plate-status {
+    font-size: .5rem;
+    letter-spacing: .025em;
   }
 
   .hero-result {

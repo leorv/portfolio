@@ -837,7 +837,7 @@
           <div class="console" id="terminal">
             <div class="console-bar">
               <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="console-title">leonardo@portfolio — zsh — 80×24</span>
+              <span class="console-title">leonardo@portfolio — zsh</span>
               <span class="console-status"><span class="led" aria-hidden="true"></span> Online</span>
             </div>
 
@@ -855,12 +855,20 @@
 
             <form class="console-input-row" id="terminal-form" autocomplete="off">
               <label data-i18n="terminal-command" class="sr-only" for="terminal-input">Terminal command</label>
-              <span class="t-prompt" aria-hidden="true">leonardo@portfolio:~$</span>
+              <span class="t-prompt" aria-hidden="true"><span>leonardo@portfolio:</span>~$</span>
               <input data-i18n-placeholder="type-a-command" id="terminal-input" name="command" type="text" placeholder="type a command…" spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="terminal-keys" />
               <button data-i18n-aria-label="run-command" class="console-submit" type="submit" aria-label="Run command">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
               </button>
             </form>
+            <button class="console-resize" type="button" aria-controls="terminal"
+              data-i18n-aria-label="resize-terminal" data-i18n-title="resize-terminal"
+              aria-label="Resize terminal by dragging or using the arrow keys. Click to reset."
+              title="Resize terminal by dragging or using the arrow keys. Click to reset.">
+              <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                <path d="M2 18 18 2M8 18 18 8M14 18 18 14" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </button>
           </div>
 
           <div class="console-meta">

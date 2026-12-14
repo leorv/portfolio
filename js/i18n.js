@@ -200,6 +200,7 @@ window.LRV_I18N = {
     "terminal-command": "Comando do terminal",
     "type-a-command": "digite um comando…",
     "run-command": "Executar comando",
+    "resize-terminal": "Redimensione o terminal arrastando ou usando as setas. Clique para restaurar o tamanho inicial.",
     "terminal-keys": "↑ ↓ histórico · Tab completa · Esc avança · Shift + Tab volta",
     "type-clear-to-reset": "Digite clear para limpar",
     "07-contact": "07 / Contato",

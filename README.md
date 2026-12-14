@@ -57,6 +57,8 @@ robots.txt, sitemap.xml
   back. Escape focuses the submit button so Tab can move on. Try `education` for the
   academic background and `ai` (alias `ia`) for the studies. Use `projects`
   and `project 1` through `project 4` to access the same studies as the cards.
+  Drag the bottom-right grip to resize the terminal or focus it and use the arrow keys.
+  Click the grip or press Enter on it to restore the default size.
 - **Editorial details** — sheet rail, progress line, sticky portrait plate, registration
   marks, reveal-on-scroll; all disabled or simplified under `prefers-reduced-motion`.
 

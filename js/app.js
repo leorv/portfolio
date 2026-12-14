@@ -1242,6 +1242,62 @@
   });
 
   const terminal = $("#terminal");
+  const resizeHandle = $(".console-resize");
+  if (terminal && terminalOutput && resizeHandle) {
+    const wrap = terminal.closest(".console-wrap");
+    let drag = null;
+
+    function resizeTerminal(width, height) {
+      const atEnd = terminalOutput.scrollHeight - terminalOutput.clientHeight - terminalOutput.scrollTop <= 1;
+      wrap.style.setProperty("--console-width", width == null ? "" : width + "px");
+      terminalOutput.style.setProperty("--output-height", height == null ? "" : height + "px");
+      if (atEnd) terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    resizeHandle.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || event.button !== 0 || drag) return;
+      event.preventDefault();
+      resizeHandle.setPointerCapture(event.pointerId);
+      drag = {
+        id: event.pointerId,
+        moved: false,
+        x: event.clientX, y: event.clientY,
+        width: terminal.offsetWidth, height: terminalOutput.offsetHeight,
+      };
+    });
+
+    resizeHandle.addEventListener("pointermove", (event) => {
+      if (drag?.id !== event.pointerId) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 3) return;
+      drag.moved = true;
+      resizeTerminal(drag.width + dx, drag.height + dy);
+    });
+
+    resizeHandle.addEventListener("pointerup", (event) => {
+      if (drag?.id === event.pointerId && !drag.moved) resizeTerminal();
+    });
+
+    resizeHandle.addEventListener("lostpointercapture", (event) => {
+      if (drag?.id === event.pointerId) drag = null;
+    });
+
+    resizeHandle.addEventListener("keydown", (event) => {
+      const step = 20;
+      const dx = event.key === "ArrowLeft" ? -step : event.key === "ArrowRight" ? step : 0;
+      const dy = event.key === "ArrowUp" ? -step : event.key === "ArrowDown" ? step : 0;
+      if (!dx && !dy) return;
+      event.preventDefault();
+      resizeTerminal(terminal.offsetWidth + dx, terminalOutput.offsetHeight + dy);
+    });
+
+    resizeHandle.addEventListener("click", (event) => {
+      // Pointer taps are handled on release. Keep keyboard and assistive activation.
+      if (event.detail === 0) resizeTerminal();
+    });
+  }
+
   if (terminal && terminalInput) {
     terminal.addEventListener("click", (event) => {
       if (event.target.closest("a, button")) return;

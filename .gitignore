@@ -10,3 +10,7 @@ Thumbs.db
 
 # Personal source material (LinkedIn export, screenshots)
 tmp/
+
+# Unedited screen recording
+/assets/img/projects/video_clips.mp4
+/assets/img/projects/clips-video.mp4

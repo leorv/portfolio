@@ -120,6 +120,8 @@ window.LRV_CASES = {
     },
   },
   clips: {
+    video: "clips-demo.mp4",
+    poster: "clips-demo.jpg",
     stack: ["Python", "PyQt5", "PyInstaller", "GitHub Actions"],
     pt: {
       lead: "O desafio era criar uma companhia de desktop que reagisse ao usuário sem capturar a tela, ler o teclado ou precisar de conexão.",

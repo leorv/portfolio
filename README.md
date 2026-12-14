@@ -117,7 +117,8 @@ The custom 404 page is English-only.
 - Check the page and open dialogs with axe (WCAG 2.1 A/AA and best practices) in both
   languages. Test keyboard navigation, dialog focus return, terminal completion and reduced motion.
 - The hero portrait loads eagerly. Project screenshots are lossless WebP files loaded on
-  demand. Clips uses its original transparent PNG.
+  demand. Clips uses its original transparent PNG and a silent, cropped video in the gallery.
+  Keep raw screen recordings outside the site root.
 - Google Fonts supplies three font families. No analytics, cookies or third-party JavaScript.
 - Optional structural check with `npx html-validate index.html`.
 

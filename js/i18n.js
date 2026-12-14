@@ -235,7 +235,7 @@ window.LRV_I18N = {
     "image-prev": "Imagem anterior",
     "image-next": "Próxima imagem",
     "gallery-hint": "Deslize para navegar · Toque para ampliar",
-    "gallery-stage": "Imagem do projeto",
+    "gallery-stage": "Mídia do projeto",
     "hero-study": "pós-graduação em sistemas de IA.",
     "study-status": "Pós-graduação lato sensu · Em andamento",
     "study-program": "Master em Desenvolvimento e Gestão de Sistemas de IA",

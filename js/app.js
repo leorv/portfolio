@@ -469,14 +469,14 @@
     $(".case-dialog-meta", caseDialog).replaceChildren(
       ...$$(".case-top span", card).map((span) => span.cloneNode(true))
     );
-    const images = projectImages(key);
+    const images = projectMedia(key);
 
     function figure(index) {
-      const { src, alt, caption } = images[index];
+      const { src, alt, caption, video } = images[index];
       return '<button type="button" class="preview case-image" data-slide="' + index + '" aria-haspopup="dialog">' +
         '<img src="' + src + '" alt="' + escapeHtml(alt) + '" />' +
         '<span class="fig-caption">' + escapeHtml(caption) + '<span class="preview-action">' +
-        (pt ? "Ampliar" : "Enlarge") + '</span></span></button>';
+        (video ? (pt ? "Ver vídeo" : "Watch video") : (pt ? "Ampliar" : "Enlarge")) + '</span></span></button>';
     }
 
     const sections = [
@@ -548,20 +548,24 @@
   caseDialog.addEventListener("close", () => { activeCaseKey = null; });
 
   /* ----------------------------------------------------------------------
-     Project images. Use the same sequence for the cards and case studies.
+     Project media. Use the same sequence for the cards and case studies.
   ---------------------------------------------------------------------- */
-  function projectImages(key) {
+  function projectMedia(key) {
     const card = document.getElementById(key);
     const image = $(".case-visual img", card);
     const project = window.LRV_CASES[key];
     const images = [{
       src: image.getAttribute("src"),
-      alt: image.alt,
+      alt: image.alt || $(".app-plate", card)?.getAttribute("aria-label") || "",
       caption: $(".fig-caption [data-i18n]", card).textContent,
     }];
     if (project.extraImage) {
       const caption = project[currentLang].extraCaption;
       images.push({ src: "assets/img/projects/" + project.extraImage, alt: caption, caption });
+    }
+    if (project.video) {
+      const caption = currentLang === "pt" ? "Mascotes em ação" : "Mascots in action";
+      images.push({ src: "assets/img/projects/" + project.poster, alt: caption, caption, video: "assets/img/projects/" + project.video });
     }
     return images;
   }
@@ -569,17 +573,22 @@
   function updatePreviews() {
     const pt = currentLang === "pt";
     cards.forEach((card) => {
-      const count = projectImages(card.id).length;
+      const media = projectMedia(card.id);
+      const count = media.length;
       $(".preview", card).classList.toggle("has-gallery", count > 1);
-      $(".preview-action", card).textContent = count > 1
-        ? (pt ? "Ver " + count + " telas" : "View " + count + " screens")
-        : (pt ? "Estudo de caso" : "Case study");
+      $(".preview-action", card).textContent = media.some((slide) => slide.video)
+        ? (pt ? "Ver vídeo" : "Watch video")
+        : count > 1
+          ? (pt ? "Ver " + count + " telas" : "View " + count + " screens")
+          : (pt ? "Estudo de caso" : "Case study");
     });
   }
 
   const gallery = $("#gallery");
   const stage = $(".gallery-stage", gallery);
   const photo = $(".gallery-photo", gallery);
+  const player = $(".gallery-video", gallery);
+  gallery.addEventListener("close", () => player.pause());
   const guide = $(".gallery-guide", gallery);
   const thumbs = $(".gallery-thumbs", gallery);
   const zoomSteps = [1, 1.5, 2, 3, 4, 6];
@@ -591,7 +600,7 @@
 
   function updateGuide() {
     const room = stage.clientHeight - stage.clientWidth * photo.naturalHeight / photo.naturalWidth;
-    guide.hidden = !photo.naturalWidth || room < 110 || zoomIndex > 0 || slides.length < 2;
+    guide.hidden = photo.hidden || !photo.naturalWidth || room < 110 || zoomIndex > 0 || slides.length < 2;
     $(".gallery-size", guide).textContent = photo.naturalWidth + " × " + photo.naturalHeight + " px";
   }
   photo.addEventListener("load", updateGuide);
@@ -605,8 +614,19 @@
     Array.from(thumbs.children).forEach((item, i) => {
       item.setAttribute("aria-pressed", String(i === slideIndex));
     });
-    photo.alt = slide.alt;
-    photo.src = slide.src;
+    player.pause();
+    player.hidden = !slide.video;
+    photo.hidden = Boolean(slide.video);
+    $(".gallery-zoom", gallery).hidden = photo.hidden;
+    if (slide.video) {
+      player.setAttribute("aria-label", slide.caption);
+      player.poster = slide.src;
+      player.src = slide.video;
+      if (!reduceMotion) player.play().catch(() => {}); // Native controls remain available.
+    } else {
+      photo.alt = slide.alt;
+      photo.src = slide.src;
+    }
     setZoom(0);
     if (!reduceMotion && stage.animate) {
       stage.animate([
@@ -618,7 +638,7 @@
 
   function loadGallery(key, index = 0) {
     galleryKey = key;
-    slides = projectImages(key);
+    slides = projectMedia(key);
     $("#gallery-title").textContent = $("h3", document.getElementById(key)).textContent;
     $(".gallery-nav", gallery).hidden = slides.length < 2;
     $(".gallery-study", gallery).hidden = caseDialog.open;
@@ -631,6 +651,7 @@
       const map = document.createElement("span");
       map.className = "gallery-map";
       map.append(thumb);
+      if (slide.video) map.classList.add("video-thumb");
       button.append(map);
       button.addEventListener("click", (event) => {
         if (i !== slideIndex || !zoomIndex || !event.detail) {
@@ -660,7 +681,7 @@
 
   // Preserve the point under the cursor when enlarging a screenshot.
   function setZoom(index, x = stage.clientWidth / 2, y = stage.clientHeight / 2) {
-    if (index > 0 && (!photo.complete || !photo.naturalWidth)) return;
+    if (index > 0 && (photo.hidden || !photo.complete || !photo.naturalWidth)) return;
     const oldScale = zoomSteps[zoomIndex];
     zoomIndex = clamp(index, 0, zoomSteps.length - 1);
     const scale = zoomSteps[zoomIndex];
@@ -692,7 +713,7 @@
     openCase(galleryKey);
   });
   gallery.addEventListener("keydown", (event) => {
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target === player || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       if (slides.length < 2) return;
       showSlide(slideIndex + (event.key === "ArrowLeft" ? -1 : 1));
@@ -706,7 +727,7 @@
   });
 
   stage.addEventListener("pointerdown", (event) => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (photo.hidden || !event.isPrimary || event.button !== 0) return;
     stage.setPointerCapture(event.pointerId);
     drag = { x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop };
   });
@@ -732,7 +753,8 @@
 
   cards.forEach((card) => {
     $(".case-visual .preview", card).addEventListener("click", () => {
-      if (projectImages(card.id).length > 1) loadGallery(card.id);
+      const media = projectMedia(card.id);
+      if (media.length > 1) loadGallery(card.id, Math.max(0, media.findIndex((slide) => slide.video)));
       else openCase(card.id);
     });
   });

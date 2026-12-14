@@ -130,6 +130,8 @@
     const heroCv = $("#hero-cv");
     if (heroCv) heroCv.setAttribute("href", currentLang === "pt" ? CV_PT : CV_EN);
 
+    updatePreviews();
+    if (gallery.open) loadGallery(galleryKey, slideIndex);
     if (palette && palette.open && paletteInput) renderPalette(paletteInput.value);
     if (caseDialog && caseDialog.open && activeCaseKey) renderCase(activeCaseKey);
 
@@ -419,7 +421,7 @@
      Dialogs: shared body lock
   ---------------------------------------------------------------------- */
   function lockBody(lock) {
-    document.body.classList.toggle("modal-open", lock);
+    document.body.classList.toggle("modal-open", lock || !!$("dialog[open]"));
   }
 
   function openDialog(dialog) {
@@ -467,12 +469,14 @@
     $(".case-dialog-meta", caseDialog).replaceChildren(
       ...$$(".case-top span", card).map((span) => span.cloneNode(true))
     );
-    const image = $(".case-visual img", card);
+    const images = projectImages(key);
 
-    function figure(src, alt, caption) {
-      return '<a class="preview case-image" target="_blank" rel="noopener noreferrer" href="' + src + '">' +
+    function figure(index) {
+      const { src, alt, caption } = images[index];
+      return '<button type="button" class="preview case-image" data-slide="' + index + '" aria-haspopup="dialog">' +
         '<img src="' + src + '" alt="' + escapeHtml(alt) + '" />' +
-        '<span class="fig-caption">' + escapeHtml(caption) + '&nbsp;↗</span></a>';
+        '<span class="fig-caption">' + escapeHtml(caption) + '<span class="preview-action">' +
+        (pt ? "Ampliar" : "Enlarge") + '</span></span></button>';
     }
 
     const sections = [
@@ -480,10 +484,9 @@
     ];
 
     if (key === "clips") {
-      sections.push('<img class="mascot" src="' + image.getAttribute("src") + '" alt="" />');
+      sections.push('<img class="mascot" src="' + images[0].src + '" alt="" />');
     } else {
-      sections.push(figure(image.getAttribute("src"), image.alt,
-        $(".fig-caption span:last-child", card).textContent.replace(" ↗", "")));
+      sections.push(figure(0));
     }
     copy.sections.forEach((section, index) => {
       sections.push('<div class="case-detail"><h3><span>0' + (index + 1) + '</span>' +
@@ -497,9 +500,7 @@
       }
       sections.push('</div>');
     });
-    if (project.extraImage) {
-      sections.push(figure("assets/img/projects/" + project.extraImage, copy.extraCaption, copy.extraCaption));
-    }
+    for (let i = 1; i < images.length; i++) sections.push(figure(i));
     sections.push('<ul class="chips">' +
       project.stack.map((name) => '<li class="chip">' + escapeHtml(name) + '</li>').join("") + '</ul>');
     sections.push('<div class="case-dialog-actions"><button class="btn btn-sm" type="button" data-close-case>' +
@@ -531,18 +532,214 @@
     }
   }
 
+  function openCase(key) {
+    activeCaseKey = key;
+    renderCase(key);
+    openDialog(caseDialog);
+    $(".case-sheet", caseDialog).scrollTop = 0;
+  }
+
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-case]");
-    if (trigger) {
-      activeCaseKey = trigger.dataset.case;
-      renderCase(activeCaseKey);
-      openDialog(caseDialog);
-      $(".case-sheet", caseDialog).scrollTop = 0;
-    }
+    if (trigger) openCase(trigger.dataset.case);
     if (event.target.closest("[data-close-case]")) closeDialog(caseDialog);
   });
 
   caseDialog.addEventListener("close", () => { activeCaseKey = null; });
+
+  /* ----------------------------------------------------------------------
+     Project images. Use the same sequence for the cards and case studies.
+  ---------------------------------------------------------------------- */
+  function projectImages(key) {
+    const card = document.getElementById(key);
+    const image = $(".case-visual img", card);
+    const project = window.LRV_CASES[key];
+    const images = [{
+      src: image.getAttribute("src"),
+      alt: image.alt,
+      caption: $(".fig-caption [data-i18n]", card).textContent,
+    }];
+    if (project.extraImage) {
+      const caption = project[currentLang].extraCaption;
+      images.push({ src: "assets/img/projects/" + project.extraImage, alt: caption, caption });
+    }
+    return images;
+  }
+
+  function updatePreviews() {
+    const pt = currentLang === "pt";
+    cards.forEach((card) => {
+      const count = projectImages(card.id).length;
+      $(".preview", card).classList.toggle("has-gallery", count > 1);
+      $(".preview-action", card).textContent = count > 1
+        ? (pt ? "Ver " + count + " telas" : "View " + count + " screens")
+        : (pt ? "Estudo de caso" : "Case study");
+    });
+  }
+
+  const gallery = $("#gallery");
+  const stage = $(".gallery-stage", gallery);
+  const photo = $(".gallery-photo", gallery);
+  const guide = $(".gallery-guide", gallery);
+  const thumbs = $(".gallery-thumbs", gallery);
+  const zoomSteps = [1, 1.5, 2, 3, 4, 6];
+  let galleryKey;
+  let slides = [];
+  let slideIndex = 0;
+  let zoomIndex = 0;
+  let drag = null;
+
+  function updateGuide() {
+    const room = stage.clientHeight - stage.clientWidth * photo.naturalHeight / photo.naturalWidth;
+    guide.hidden = !photo.naturalWidth || room < 110 || zoomIndex > 0 || slides.length < 2;
+    $(".gallery-size", guide).textContent = photo.naturalWidth + " × " + photo.naturalHeight + " px";
+  }
+  photo.addEventListener("load", updateGuide);
+
+  function showSlide(index) {
+    slideIndex = (index + slides.length) % slides.length;
+    const slide = slides[slideIndex];
+    const number = (value) => String(value).padStart(2, "0");
+    $(".gallery-index", gallery).textContent = number(slideIndex + 1) + " / " + number(slides.length);
+    $(".gallery-description", gallery).textContent = slide.caption;
+    Array.from(thumbs.children).forEach((item, i) => {
+      item.setAttribute("aria-pressed", String(i === slideIndex));
+    });
+    photo.alt = slide.alt;
+    photo.src = slide.src;
+    setZoom(0);
+    if (!reduceMotion && stage.animate) {
+      stage.animate([
+        { clipPath: "inset(0 49%)", opacity: .5 },
+        { clipPath: "inset(0 0)", opacity: 1 },
+      ], { duration: 320, easing: "cubic-bezier(.2,.7,.3,1)" });
+    }
+  }
+
+  function loadGallery(key, index = 0) {
+    galleryKey = key;
+    slides = projectImages(key);
+    $("#gallery-title").textContent = $("h3", document.getElementById(key)).textContent;
+    $(".gallery-nav", gallery).hidden = slides.length < 2;
+    $(".gallery-study", gallery).hidden = caseDialog.open;
+    thumbs.replaceChildren(...slides.map((slide, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      const thumb = new Image();
+      thumb.src = slide.src;
+      thumb.alt = slide.caption;
+      const map = document.createElement("span");
+      map.className = "gallery-map";
+      map.append(thumb);
+      button.append(map);
+      button.addEventListener("click", (event) => {
+        if (i !== slideIndex || !zoomIndex || !event.detail) {
+          showSlide(i);
+          return;
+        }
+        const rect = map.getBoundingClientRect();
+        stage.scrollLeft = (event.clientX - rect.left) / rect.width * stage.scrollWidth - stage.clientWidth / 2;
+        stage.scrollTop = (event.clientY - rect.top) / rect.height * stage.scrollHeight - stage.clientHeight / 2;
+      });
+      return button;
+    }));
+    if (!gallery.open) openDialog(gallery);
+    showSlide(index);
+  }
+
+  // The selected thumbnail doubles as a map of the visible area.
+  function updateMap() {
+    if (!zoomIndex || !gallery.open || slides.length < 2) return;
+    const style = thumbs.style;
+    style.setProperty("--map-x", 100 * stage.scrollLeft / stage.scrollWidth + "%");
+    style.setProperty("--map-y", 100 * stage.scrollTop / stage.scrollHeight + "%");
+    style.setProperty("--map-w", 100 * stage.clientWidth / stage.scrollWidth + "%");
+    style.setProperty("--map-h", 100 * stage.clientHeight / stage.scrollHeight + "%");
+  }
+  stage.addEventListener("scroll", updateMap);
+
+  // Preserve the point under the cursor when enlarging a screenshot.
+  function setZoom(index, x = stage.clientWidth / 2, y = stage.clientHeight / 2) {
+    if (index > 0 && (!photo.complete || !photo.naturalWidth)) return;
+    const oldScale = zoomSteps[zoomIndex];
+    zoomIndex = clamp(index, 0, zoomSteps.length - 1);
+    const scale = zoomSteps[zoomIndex];
+    const dx = stage.scrollLeft + x - stage.scrollWidth / 2;
+    const dy = stage.scrollTop + y - stage.scrollHeight / 2;
+    const fit = Math.min(stage.clientWidth / photo.naturalWidth, stage.clientHeight / photo.naturalHeight);
+    photo.style.width = scale > 1 ? photo.naturalWidth * fit * scale + "px" : "";
+    photo.style.height = scale > 1 ? photo.naturalHeight * fit * scale + "px" : "";
+    stage.scrollLeft = stage.scrollWidth / 2 + dx * scale / oldScale - x;
+    stage.scrollTop = stage.scrollHeight / 2 + dy * scale / oldScale - y;
+    stage.classList.toggle("is-zoomed", scale > 1);
+    $('[data-zoom="0"]', gallery).textContent = Math.round(scale * 100) + "%";
+    $('[data-zoom="-1"]', gallery).disabled = zoomIndex === 0;
+    $('[data-zoom="1"]', gallery).disabled = zoomIndex === zoomSteps.length - 1;
+    updateMap();
+    updateGuide();
+  }
+
+  $$("[data-zoom]", gallery).forEach((button) => {
+    const change = Number(button.dataset.zoom);
+    button.addEventListener("click", () => setZoom(change ? zoomIndex + change : 0));
+  });
+  $$("[data-step]", gallery).forEach((button) => {
+    button.addEventListener("click", () => showSlide(slideIndex + Number(button.dataset.step)));
+  });
+  $("[data-gallery-close]", gallery).addEventListener("click", () => closeDialog(gallery));
+  $(".gallery-study", gallery).addEventListener("click", () => {
+    closeDialog(gallery);
+    openCase(galleryKey);
+  });
+  gallery.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      if (slides.length < 2) return;
+      showSlide(slideIndex + (event.key === "ArrowLeft" ? -1 : 1));
+    } else if (["+", "=", "-", "0"].includes(event.key)) {
+      setZoom(event.key === "0" ? 0 : zoomIndex + (event.key === "-" ? -1 : 1));
+    } else return;
+    event.preventDefault();
+  });
+  window.addEventListener("resize", () => {
+    if (gallery.open) setZoom(0);
+  });
+
+  stage.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    stage.setPointerCapture(event.pointerId);
+    drag = { x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop };
+  });
+  stage.addEventListener("pointermove", (event) => {
+    if (!drag || !event.isPrimary || !zoomIndex || event.pointerType === "touch") return;
+    stage.scrollLeft = drag.left + drag.x - event.clientX;
+    stage.scrollTop = drag.top + drag.y - event.clientY;
+  });
+  stage.addEventListener("pointerup", (event) => {
+    if (!drag || !event.isPrimary) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!zoomIndex && slides.length > 1 && Math.abs(dx) > Math.max(40, Math.abs(dy))) {
+      showSlide(slideIndex + (dx < 0 ? 1 : -1));
+    } else if (Math.hypot(dx, dy) < 6) {
+      const bounds = stage.getBoundingClientRect();
+      const detail = stage.clientWidth < 600 ? 3 : 2;
+      setZoom(zoomIndex ? 0 : detail, event.clientX - bounds.left, event.clientY - bounds.top);
+    }
+    drag = null;
+  });
+  stage.addEventListener("lostpointercapture", () => { drag = null; });
+
+  cards.forEach((card) => {
+    $(".case-visual .preview", card).addEventListener("click", () => {
+      if (projectImages(card.id).length > 1) loadGallery(card.id);
+      else openCase(card.id);
+    });
+  });
+  caseContent.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-slide]");
+    if (trigger) loadGallery(activeCaseKey, Number(trigger.dataset.slide));
+  });
 
   /* ----------------------------------------------------------------------
      Command palette
@@ -709,7 +906,7 @@
     if ((event.metaKey || event.ctrlKey) && key === "k") {
       event.preventDefault();
       if (palette?.open) closeDialog(palette);
-      else if (!caseDialog.open) openPalette();
+      else if (!caseDialog.open && !gallery.open) openPalette();
     }
   });
 
@@ -1333,14 +1530,6 @@
   ---------------------------------------------------------------------- */
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  // Close the palette if the user clicks a link inside it (e.g. future content).
-  document.addEventListener("keyup", (event) => {
-    if (event.key === "Escape") {
-      if (palette?.open) closeDialog(palette);
-      if (caseDialog?.open) closeDialog(caseDialog);
-    }
-  });
 
   /* ----------------------------------------------------------------------
      Language startup

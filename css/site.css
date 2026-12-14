@@ -1152,16 +1152,79 @@
 
 .preview {
   display: block;
+  width: 100%;
+  text-align: left;
 }
 
-.preview img {
+.has-gallery {
+  position: relative;
+  isolation: isolate;
+}
+
+.has-gallery::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 50%;
+  border: 1px solid var(--brass);
+  background: repeating-linear-gradient(115deg, var(--brass-dim) 0 1px, var(--ink-1) 1px 6px);
+  opacity: 0;
+  transition: transform .4s var(--ease), opacity .3s;
+}
+
+.has-gallery:is(:hover, :focus-visible)::before {
+  opacity: .8;
+  transform: translateY(-8px) scaleX(.96);
+}
+
+.preview-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--brass-hi);
+  white-space: nowrap;
+}
+
+.preview-action::after {
+  content: "→";
+  transition: transform .35s var(--ease);
+}
+
+.preview:hover .preview-action::after {
+  transform: translateX(3px);
+}
+
+.preview:is(.case-image, .has-gallery) .preview-action::after {
+  content: "";
+  width: 13px;
+  height: 10px;
+  border: 1px solid currentColor;
+  box-shadow: 2px -2px var(--ink-1), 3px -3px currentColor;
+  transition: box-shadow .35s var(--ease);
+}
+
+.preview:is(.case-image, .has-gallery):hover .preview-action::after {
+  box-shadow: 4px -4px var(--ink-1), 5px -5px currentColor;
+}
+
+@media (max-width: 480px) {
+  .preview .fig-caption {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: .5625rem;
+  }
+}
+
+.preview > img {
   width: 100%;
   height: auto;
   border: 1px solid var(--line-strong);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
 }
 
-.preview:hover img {
+.preview:hover > img,
+.preview:hover .app-plate {
   border-color: var(--brass);
 }
 
@@ -1185,6 +1248,7 @@
 
 /* Desktop-app plate for Clips */
 .app-plate {
+  display: block;
   position: relative;
   border: 1px solid var(--line);
   background: linear-gradient(160deg, #1a1f19 0%, #0d100c 70%);

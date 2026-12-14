@@ -435,10 +435,10 @@
               </div>
             </div>
             <div class="case-visual">
-              <a class="preview" href="assets/img/projects/mais-construcoes-02.webp" target="_blank" rel="noopener noreferrer">
+              <button type="button" class="preview" aria-labelledby="mais-title mais-action" aria-haspopup="dialog">
                 <img data-i18n-alt="mais-alt" src="assets/img/projects/mais-construcoes-02.webp" width="1887" height="985" alt="Budget grouped by work package, with CDHU price codes and quantities" loading="lazy" decoding="async" />
-                <span class="fig-caption"><span class="fig-no">Fig. 02</span><span data-i18n="budget-spreadsheet">Budget spreadsheet ↗</span></span>
-              </a>
+                <span class="fig-caption"><span class="fig-no">Fig. 02</span><span data-i18n="budget-spreadsheet">Budget spreadsheet</span><span class="preview-action" id="mais-action"></span></span>
+              </button>
             </div>
           </article>
 
@@ -463,10 +463,10 @@
               </div>
             </div>
             <div class="case-visual">
-              <a class="preview" href="assets/img/projects/comex.webp" target="_blank" rel="noopener noreferrer">
+              <button type="button" class="preview" aria-labelledby="comex-title comex-action" aria-haspopup="dialog">
                 <img data-i18n-alt="comex-alt" src="assets/img/projects/comex.webp" width="1536" height="1024" alt="Illustration of a cargo port, documents and a database" loading="lazy" decoding="async" />
-                <span class="fig-caption"><span class="fig-no">Fig. 03</span><span data-i18n="concept-illustration-trade-data">Concept illustration ↗</span></span>
-              </a>
+                <span class="fig-caption"><span class="fig-no">Fig. 03</span><span data-i18n="concept-illustration-trade-data">Concept illustration</span><span class="preview-action" id="comex-action"></span></span>
+              </button>
             </div>
           </article>
 
@@ -491,10 +491,10 @@
               </div>
             </div>
             <div class="case-visual">
-              <a class="preview" href="assets/img/projects/meu-bolso-01.webp" target="_blank" rel="noopener noreferrer">
+              <button type="button" class="preview" aria-labelledby="financas-title financas-action" aria-haspopup="dialog">
                 <img data-i18n-alt="finance-alt" src="assets/img/projects/meu-bolso-01.webp" width="1903" height="870" alt="Transaction filters and totals for income, expenses and net cash flow" loading="lazy" decoding="async" />
-                <span class="fig-caption"><span class="fig-no">Fig. 04</span><span data-i18n="transaction-history">Transaction history ↗</span></span>
-              </a>
+                <span class="fig-caption"><span class="fig-no">Fig. 04</span><span data-i18n="transaction-history">Transaction history</span><span class="preview-action" id="financas-action"></span></span>
+              </button>
             </div>
           </article>
 
@@ -523,14 +523,16 @@
               </div>
             </div>
             <div class="case-visual">
-              <div data-i18n-aria-label="clips-alt" class="app-plate" role="img" aria-label="Clips desktop mascot: Clippy the paperclip over a folder, shown in an application window">
-                <span class="app-label">Clips v1.0 — desktop</span>
-                <div class="app-window">
-                  <img src="assets/img/projects/clips.png" width="306" height="252" alt="" loading="lazy" decoding="async" />
-                  <span data-i18n="8-mascots-offline" class="app-tray"><span class="led" aria-hidden="true"></span> 8 mascots · offline</span>
-                </div>
-              </div>
-              <p class="fig-caption"><span class="fig-no">Fig. 05</span><span data-i18n="open-source-python-pyqt5">Open source — Python / PyQt5</span></p>
+              <button type="button" class="preview" aria-labelledby="clips-title clips-action" aria-haspopup="dialog">
+                <span data-i18n-aria-label="clips-alt" class="app-plate" role="img" aria-label="Clips desktop mascot: Clippy the paperclip over a folder, shown in an application window">
+                  <span class="app-label">Clips v1.0 — desktop</span>
+                  <span class="app-window">
+                    <img src="assets/img/projects/clips.png" width="306" height="252" alt="" loading="lazy" decoding="async" />
+                    <span data-i18n="8-mascots-offline" class="app-tray"><span class="led" aria-hidden="true"></span> 8 mascots · offline</span>
+                  </span>
+                </span>
+                <span class="fig-caption"><span class="fig-no">Fig. 05</span><span data-i18n="open-source-python-pyqt5">Open source — Python / PyQt5</span><span class="preview-action" id="clips-action"></span></span>
+              </button>
             </div>
           </article>
         </div>
@@ -1021,6 +1023,44 @@
         <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="navigate">navigate ·</span> <kbd>↵</kbd> <span data-i18n="open">open</span></span>
         <span data-i18n="k-ctrl-k-to-close">⌘K / Ctrl K to close</span>
       </div>
+    </div>
+  </dialog>
+
+  <dialog class="gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-panel">
+      <div class="gallery-head">
+        <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor">
+          <path d="M1 11V1h10m14 0h10v10m0 14v10H25M11 35H1V25M3 18h30M18 3v30" />
+          <path d="m18 6 12 12-12 12L6 18Z" />
+        </svg>
+        <h2 id="gallery-title"></h2>
+        <button type="button" class="case-close" data-gallery-close>
+          <span data-i18n="close">Close</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+        </button>
+      </div>
+      <div class="gallery-zoom">
+        <button type="button" data-zoom="-1" data-i18n-aria-label="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" data-zoom="0" data-i18n-aria-label="zoom-reset" aria-label="Fit image" data-i18n-title="zoom-reset" title="Fit image">100%</button>
+        <button type="button" data-zoom="1" data-i18n-aria-label="zoom-in" aria-label="Zoom in">+</button>
+      </div>
+      <div class="gallery-guide" aria-hidden="true">
+        <span class="gallery-size"></span>
+        <span data-i18n="gallery-hint">Swipe to browse · Tap to zoom</span>
+      </div>
+      <div class="gallery-stage" tabindex="0" role="region" data-i18n-aria-label="gallery-stage" aria-label="Project image">
+        <img class="gallery-photo" alt="" draggable="false" />
+      </div>
+      <div class="gallery-caption" role="status" aria-atomic="true">
+        <span class="gallery-index"></span>
+        <span class="gallery-description"></span>
+      </div>
+      <div class="gallery-nav">
+        <button type="button" data-step="-1" data-i18n-aria-label="image-prev" aria-label="Previous image">←</button>
+        <div class="gallery-thumbs"></div>
+        <button type="button" data-step="1" data-i18n-aria-label="image-next" aria-label="Next image">→</button>
+      </div>
+      <button type="button" class="btn btn-sm gallery-study"><span data-i18n="view-case-study">View case study</span> →</button>
     </div>
   </dialog>
 

@@ -46,8 +46,10 @@ robots.txt, sitemap.xml
 - **Education** — `#education` lists all three programs. The two expandable studies at
   `#ai` describe model and prompt evaluations with simulated customer conversations.
   Both languages use summaries without publishing private academic documents.
-- **Case studies** — four project cards open native dialogs. Screenshots link to full-size
-  WebP images. The construction case includes a small interactive markup calculation.
+- **Case studies** — select a project image to open its gallery or, for a single image,
+  the case study. Use thumbnails, arrow keys or swipes to browse. Click to zoom, drag
+  to pan or select an area on the active thumbnail. The zoom keys are +, − and 0.
+  Escape closes the top dialog. The construction case includes an interactive markup calculation.
   The reporting case is also available directly at `#sql`.
 - **Systems explorer** — accessible tabs (arrow keys / Home / End) across four layers.
 - **Console** — a working client-side shell (`help`, `whoami`, `stack`, `projects`,

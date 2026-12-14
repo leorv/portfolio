@@ -80,6 +80,8 @@ robots.txt, sitemap.xml
 - **Meu Bolso** (`leorv/app-financas`) shows transactions and a monthly report with
   its own filters. The two screenshots are separate views.
 - **Clips** (`leorv/mascotes-desktop`) links to its source and releases.
+- **Generative AI Product Review Platform** (`leorv/engajamento-avaliacao-produto`) shows
+  the AI summary alongside customer reviews and a separate catalog view.
 
 Cards, dialogs and terminal entries share the project IDs in `index.html`. Each card has
 a corresponding entry in `js/cases.js`. Card order determines terminal numbering.

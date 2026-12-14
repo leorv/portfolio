@@ -150,4 +150,36 @@ window.LRV_CASES = {
       ],
     },
   },
+  reviews: {
+    extraImage: "reviews-catalog.webp",
+    stack: ["Next.js", "React", "TypeScript", "tRPC", "Supabase", "PostgreSQL", "n8n", "Mastra", "OpenAI"],
+    pt: {
+      lead: "Uma nota média de quatro estrelas diz pouco sobre a câmera ou a bateria de um celular. Coloquei o resumo acima dos comentários para que o leitor possa conferir o que os clientes disseram sobre cada detalhe.",
+      sections: [
+        {
+          title: "Como as avaliações chegam à página?",
+          text: "O n8n envia os produtos à API. Qualquer pessoa pode consultar o catálogo. Quem entra na conta pode dar uma nota de uma a cinco estrelas e escrever um comentário. Os dados ficam no PostgreSQL do Supabase.",
+        },
+        {
+          title: "Quando vale a pena gerar um novo resumo?",
+          text: "Na primeira visita a um produto com avaliações, o agente do Mastra processa as notas e os comentários em lotes, se necessário. Usei o cache do Next.js para reutilizar o resultado. Se o produto ainda não tem avaliações, a aplicação nem chama a OpenAI.",
+        },
+      ],
+      extraCaption: "Catálogo com fotos e preços dos produtos",
+    },
+    en: {
+      lead: "A four-star average tells shoppers little about a phone’s camera or battery. I placed the summary above the original reviews so readers can check what customers said about each feature.",
+      sections: [
+        {
+          title: "How do reviews reach the product page?",
+          text: "An n8n workflow sends products to the API. Anyone can browse the catalog. Signed-in users can leave a one-to-five-star rating and a comment. The app stores the data in PostgreSQL on Supabase.",
+        },
+        {
+          title: "When should the app generate a summary?",
+          text: "On the first visit to a product with reviews, the Mastra agent processes ratings and comments in batches when needed. I used the Next.js cache to reuse the result. Products with no reviews skip the OpenAI call entirely.",
+        },
+      ],
+      extraCaption: "Product catalog with photos and prices",
+    },
+  },
 };

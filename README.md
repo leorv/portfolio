@@ -1,8 +1,7 @@
 # Leonardo R. Vendramini — Portfolio
 
-A hand-built, static portfolio designed as an **engineering dossier**: part portfolio, part
-technical drawing sheet. The visual language borrows from structural engineering — sheet
-numbers, title blocks, dimension marks, load paths — and applies it to software.
+A bilingual portfolio about .NET APIs, integrations and SQL performance. Drawing numbers,
+title blocks and the paper timeline reflect Leonardo’s background in civil engineering.
 
 No framework, no build step, no dependencies. HTML, CSS and vanilla JavaScript.
 
@@ -19,7 +18,7 @@ it also opens from `file://`; a local server is recommended for clean routing an
 ## Structure
 
 ```
-index.html                 single-page portfolio (all content, SEO, JSON-LD)
+index.html                 page structure, English copy, SEO, JSON-LD
 404.html                   custom not-found sheet
 css/
   base.css                 tokens, reset, typography, primitives, motion
@@ -27,6 +26,7 @@ css/
   sections.css             experience sheet, systems, console, contact, dialogs, footer
 js/
   app.js                   palette, case files, tabs, terminal, reveal, scroll UI
+  cases.js                 bilingual project details, screenshots and calculation example
   i18n.js                  PT-BR layer: static copy map, UI strings, palette, meta
 assets/
   img/                     portrait + project evidence
@@ -40,36 +40,42 @@ robots.txt, sitemap.xml
 ## The interactions
 
 - **EN / PT toggle** — in the header; the choice persists in `localStorage` (`lrv-lang`) and
-  updates the page copy, dynamic content, `<html lang>` and social meta. Default is English.
+  updates the page copy, dynamic content, `<html lang>` and social meta. On first visit, a Portuguese browser selects PT-BR. Other locales default to English.
   The hero CV download follows the selected language; the contact list offers both files.
 - **Command palette** — `⌘K` / `Ctrl K`; keyboard navigation, copy email, both CVs.
-- **Case files** — each selected project opens a native `<dialog>` with problem, build,
-  engineering notes, stack and links.
+- **Education** — `#education` lists all three programs. The two expandable studies at
+  `#ai` describe model and prompt evaluations with simulated customer conversations.
+  Both languages use summaries without publishing private academic documents.
+- **Case studies** — four project cards open native dialogs. Screenshots link to full-size
+  WebP images. The construction case includes a small interactive markup calculation.
+  The reporting case is also available directly at `#sql`.
 - **Systems explorer** — accessible tabs (arrow keys / Home / End) across four layers.
 - **Console** — a working client-side shell (`help`, `whoami`, `stack`, `projects`,
   `experience`, `cv pt`, `sudo hire-me`, …), with history and tab completion. Suggested
-  commands sit above the terminal; the shell answers in the current language.
+  commands sit above the terminal. Tab completes commands and arguments or lists matches,
+  keeping focus in the input even with no matches or repeated presses. Shift+Tab moves
+  back. Escape focuses the submit button so Tab can move on. Try `education` for the
+  academic background and `ai` (alias `ia`) for the studies. Use `projects`
+  and `project 1` through `project 4` to access the same studies as the cards.
 - **Editorial details** — sheet rail, progress line, sticky portrait plate, registration
   marks, reveal-on-scroll; all disabled or simplified under `prefers-reduced-motion`.
 
-## Content source of truth
+## Project evidence
 
-Identity and headline come from LinkedIn (`linkedin.com/in/leorv`), refreshed against the
-latest English and Portuguese CVs (Dec 2026). Recent achievements at e.Mix (query performance,
-storage reduction, integration fixes) are taken from the CV. The e.Mix role ended in
-November 2026; the site presents the engineer as available for new roles, based in Marília.
+- **Mais Construções** uses the budget and dashboard screenshots. The calculation example
+  follows the fixture in `BudgetSpreadsheetTotalsTests` (two units at R$15 with 20% BDI).
+  `ConstructionMeasurementTests` covers batch validation and remaining quantities.
+  `BudgetSpreadsheetWriteAmplificationTests` checks the SQL writes on rename and concurrent edits.
+- **COMEX** describes the January 2026 assignment at e.Mix. The port illustration is
+  conceptual. Keep the separate SQL reporting result, storage savings and processing-load
+  figures under the job entry. Those measures describe different changes.
+- **Meu Bolso** (`leorv/app-financas`) shows transactions and a monthly report with
+  its own filters. The two screenshots are separate views.
+- **Clips** (`leorv/mascotes-desktop`) links to its source and releases.
 
-Project status and stack were checked against GitHub and the live sites in December 2026:
-
-- **Mais Construções** — live preview, stack per the previous portfolio.
-- **Finanças Pessoais** — repository `leorv/app-financas`.
-- **Clips** — repository `leorv/mascotes-desktop`, release v1.0 and README details.
-- **QuickBuy** and **Cabeleleila** — archive copy updated to the current repos
-  (.NET 8 / Angular 19 and .NET 6 / Angular 16, respectively).
-- The old Refine experiment was dropped: its repository no longer exists.
-
-The phone number present in the CV was intentionally left off the site. CVs are linked as
-PDF downloads in `assets/resume/`; replace those files to update them without touching HTML.
+Cards, dialogs and terminal entries share the project IDs in `index.html`. Each card has
+a corresponding entry in `js/cases.js`. Card order determines terminal numbering.
+English and Portuguese CVs are linked directly from `assets/resume/`.
 
 ## Deployment
 
@@ -85,10 +91,12 @@ site moves, update:
 
 ## Languages
 
-The site is one static page with a client-side EN/PT toggle. Static copy translates through
-`js/i18n.js`, keyed by the English source string; dynamic pieces (terminal answers, palette,
-case files, toasts, meta) carry their Portuguese versions in `js/app.js` and `js/i18n.js`.
-Missing keys fall back to English rather than breaking the page.
+Each translated element has a stable `data-i18n` ID pointing to `text` in `js/i18n.js`.
+Only the first nonempty direct text node is translated, preserving child elements and icons.
+Wrap separate text runs in spans when they need different translations. For attributes,
+use `data-i18n-alt`, `data-i18n-title`, `data-i18n-placeholder` or `data-i18n-aria-label`.
+Changing English copy does not require renaming the ID. The stored `lrv-lang` preference
+overrides browser language detection.
 
 The initial HTML and social cards stay in English for indexing and link previews; Portuguese
 is a client-side layer. If you later need PT indexed at its own URL, the natural next step is
@@ -98,14 +106,12 @@ The custom 404 page is English-only.
 
 ## Accessibility & performance
 
-- Axe (WCAG 2.1 A/AA + best practices): **0 violations** on desktop and mobile, in English
-  and Portuguese.
-- Keyboard support for nav, palette, case dialogs, tabs and console; visible focus styles.
-- `prefers-reduced-motion` respected; no autoplay or blocking overlays.
-- One font request (Google Fonts, three families) with preconnect; all images are WebP and
-  lazy-loaded except the hero portrait. No analytics, cookies, third-party JS or trackers.
-- Fonts are the only third-party request — self-host them if you need zero external calls.
-- Optional structural check: `npx html-validate index.html` (`.htmlvalidate.json` is included).
+- Check the page and open dialogs with axe (WCAG 2.1 A/AA and best practices) in both
+  languages. Test keyboard navigation, dialog focus return, terminal completion and reduced motion.
+- The hero portrait loads eagerly. Project screenshots are lossless WebP files loaded on
+  demand. Clips uses its original transparent PNG.
+- Google Fonts supplies three font families. No analytics, cookies or third-party JavaScript.
+- Optional structural check with `npx html-validate index.html`.
 
 ## The previous version
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leonardo Ruoso Vendramini — Full-stack Software Engineer</title>
-  <meta name="description" content="Full-stack software engineer in Marília, Brazil — open to new roles. I build .NET systems, APIs and Angular interfaces that stay reliable under real load, with a decade of structural engineering behind the method." />
+  <meta name="description" content="Full-stack engineer in Marília, Brazil. I build .NET APIs, automate integrations and optimize SQL queries. I’m studying AI systems at ESIC and CODERS." />
   <meta name="author" content="Leonardo Ruoso Vendramini" />
   <meta name="theme-color" content="#0a0b09" />
   <meta name="color-scheme" content="dark" />
@@ -17,15 +17,15 @@
   <meta property="og:site_name" content="Leonardo R. Vendramini" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Leonardo Ruoso Vendramini — Full-stack Software Engineer" />
-  <meta property="og:description" content=".NET systems, APIs and Angular interfaces that stay reliable under real load. Open to backend and full-stack roles." />
-  <meta property="og:image" content="https://leonardorv.netlify.app/assets/og/og-cover.jpg" />
+  <meta property="og:description" content="Full-stack engineer in Marília, Brazil. I build .NET APIs, automate integrations and optimize SQL queries. I’m studying AI systems at ESIC and CODERS." />
+  <meta property="og:image" content="https://leonardorv.netlify.app/assets/og/og-cover.jpg?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Leonardo Ruoso Vendramini — full-stack software engineer" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Leonardo Ruoso Vendramini — Full-stack Software Engineer" />
-  <meta name="twitter:description" content=".NET systems, APIs and Angular interfaces that stay reliable under real load. Open to new roles." />
-  <meta name="twitter:image" content="https://leonardorv.netlify.app/assets/og/og-cover.jpg" />
+  <meta name="twitter:description" content="Full-stack engineer in Marília, Brazil. I build .NET APIs, automate integrations and optimize SQL queries. I’m studying AI systems at ESIC and CODERS." />
+  <meta name="twitter:image" content="https://leonardorv.netlify.app/assets/og/og-cover.jpg?v=2" />
   <meta name="twitter:image:alt" content="Leonardo Ruoso Vendramini — full-stack software engineer" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,9 +39,6 @@
   <script>
     document.documentElement.classList.remove("no-js");
     document.documentElement.classList.add("js");
-    try {
-      if (localStorage.getItem("lrv-lang") === "pt") document.documentElement.lang = "pt-BR";
-    } catch (error) {}
   </script>
 
   <script type="application/ld+json">
@@ -77,7 +74,7 @@
   </script>
   <noscript>
     <style>
-      .kbd-btn, .menu-btn, .lang-switch { display: none !important; }
+      .kbd-btn, .menu-btn, .lang-switch, [data-case] { display: none !important; }
       @media (max-width: 1024px) {
         .header-inner { position: relative; }
         .site-nav {
@@ -98,13 +95,13 @@
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a data-i18n="skip-to-content" class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span id="progress-bar"></span></div>
   <div class="page-bg" aria-hidden="true"></div>
 
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Leonardo Ruoso Vendramini — back to the top">
+      <a data-i18n-title="brand-home" class="brand" href="#top" title="Leonardo Ruoso Vendramini — back to the top">
         <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <path d="M20 2.5 37.5 20 20 37.5 2.5 20Z" stroke="currentColor" stroke-width="1" />
           <path d="M20 2.5v35M2.5 20h35" stroke="currentColor" stroke-width="1" opacity=".42" />
@@ -112,33 +109,33 @@
         </svg>
         <span class="brand-text">
           <span class="brand-name">Leonardo R. Vendramini</span>
-          <span class="brand-role">Full-stack engineer</span>
+          <span data-i18n="full-stack-engineer" class="brand-role">Full-stack engineer</span>
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#profile" data-nav="profile">Profile</a>
-        <a href="#work" data-nav="work">Work</a>
-        <a href="#experience" data-nav="experience">Experience</a>
-        <a href="#systems" data-nav="systems">Systems</a>
+      <nav data-i18n-aria-label="primary" class="site-nav" aria-label="Primary">
+        <a data-i18n="profile" href="#profile" data-nav="profile">Profile</a>
+        <a data-i18n="projects" href="#work" data-nav="work">Projects</a>
+        <a data-i18n="experience" href="#experience" data-nav="experience">Experience</a>
+        <a data-i18n="systems" href="#systems" data-nav="systems">Technologies</a>
         <a href="#console" data-nav="console">Console</a>
-        <a href="#contact" data-nav="contact">Contact</a>
+        <a data-i18n="contact" href="#contact" data-nav="contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <span class="clock" title="Local time in Marília">
+        <span data-i18n-title="clock-title" class="clock" title="Local time in Marília">
           <span class="led" aria-hidden="true"></span>
           <span id="clock">--:--</span>
           <span>UTC−3</span>
         </span>
-        <div class="lang-switch" role="group" aria-label="Language">
+        <div data-i18n-aria-label="language" class="lang-switch" role="group" aria-label="Language">
           <button type="button" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
           <span class="lang-sep" aria-hidden="true">/</span>
           <button type="button" data-set-lang="pt" aria-pressed="false" lang="pt-BR">PT</button>
         </div>
-        <button class="kbd-btn" type="button" data-palette-open aria-label="Open quick navigation">
-          <span class="kbd-label">Jump</span>
-          <kbd>⌘K</kbd>
+        <button data-i18n-title="open-quick-navigation" class="kbd-btn" type="button" data-palette-open title="Open quick navigation" aria-haspopup="dialog">
+          <span data-i18n="jump" class="kbd-label">Jump</span>
+          <kbd id="palette-shortcut">Ctrl K</kbd>
         </button>
         <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
           <span class="bars" aria-hidden="true"><i></i><i></i></span>
@@ -149,17 +146,17 @@
   </header>
 
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <nav aria-label="Mobile">
-      <a href="#profile">Profile <span>02</span></a>
-      <a href="#work">Work <span>03</span></a>
-      <a href="#experience">Experience <span>04</span></a>
-      <a href="#systems">Systems <span>05</span></a>
+    <nav data-i18n-aria-label="mobile" aria-label="Mobile">
+      <a data-i18n="profile" href="#profile">Profile <span>02</span></a>
+      <a data-i18n="projects" href="#work">Projects <span>03</span></a>
+      <a data-i18n="experience" href="#experience">Experience <span>04</span></a>
+      <a data-i18n="systems" href="#systems">Technologies <span>05</span></a>
       <a href="#console">Console <span>06</span></a>
-      <a href="#contact">Contact <span>07</span></a>
+      <a data-i18n="contact" href="#contact">Contact <span>07</span></a>
     </nav>
     <div class="menu-foot">
       <span>Marília · BR · UTC−3</span>
-      <a href="mailto:leonardo_vendramini@hotmail.com">Email ↗</a>
+      <a data-i18n="email" href="mailto:leonardo_vendramini@hotmail.com">Email ↗</a>
     </div>
   </div>
 
@@ -167,7 +164,7 @@
     <span class="rail-idx" id="rail-idx">01</span>
     <span class="rail-total">/ 07</span>
     <span class="rail-line"><i id="rail-fill"></i></span>
-    <span class="rail-label" id="rail-label">Hero</span>
+    <span data-i18n="hero" class="rail-label" id="rail-label">Hero</span>
   </aside>
 
   <main id="main">
@@ -176,42 +173,41 @@
     =================================================================== -->
     <section class="hero" id="top" data-sheet="01" data-label="Hero">
       <div class="hero-meta wrap">
-        <span>Full-stack engineer · .NET / Angular / SQL</span>
-        <span class="hero-meta-right">Portfolio / 2026 — Sheet 01 / 07</span>
+        <span data-i18n="hero-stack">Full-stack engineer · .NET / Angular / SQL</span>
+        <span data-i18n="portfolio-2026-sheet-01-07" class="hero-meta-right">Portfolio / 2026 — Sheet 01 / 07</span>
       </div>
 
       <div class="hero-grid wrap">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Open to work · Marília, Brazil · UTC−3</p>
-          <h1>I engineer software that <em>carries weight</em>.</h1>
+          <p data-i18n="hero-status" class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Open to work · Marília, Brazil · UTC−3</p>
+          <h1 data-i18n="hero-title">I build APIs and <em data-i18n="hero-emphasis">integrations</em>.</h1>
           <p class="hero-lede">
-            Full-stack engineer with a decade in structural engineering. I build
-            <strong>.NET systems, APIs and Angular interfaces</strong> that stay reliable under
-            real load — and I measure what changes.
+            <span data-i18n="hero-summary">I’ve worked with .NET, SQL and Angular since 2021. I’m now pursuing a</span>
+            <a class="study-link" data-i18n="hero-study" href="#education">postgraduate specialization in AI systems.</a>
           </p>
 
           <div class="hero-cta">
-            <a class="btn btn-primary" href="mailto:leonardo_vendramini@hotmail.com">
-              Start a conversation
+            <a data-i18n="get-in-touch" class="btn btn-primary" href="mailto:leonardo_vendramini@hotmail.com">
+              Get in touch
               <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
             </a>
-            <a class="btn btn-ghost" href="#work">Inspect the work</a>
-            <a class="link-mono" id="hero-cv" href="assets/resume/Leonardo-English.pdf" download>
-              CV · PDF
+            <a data-i18n="view-projects" class="btn btn-ghost" href="#work">View projects</a>
+            <a data-i18n="download-cv" class="link-mono" id="hero-cv" href="assets/resume/Leonardo-English.pdf" download>
+              Download CV
               <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
             </a>
           </div>
 
-          <div class="hero-tags">
-            <span class="tag">Most recently — .NET Developer @ e.Mix</span>
-            <span class="tag tag-time">Postgraduate in AI systems · ESIC</span>
-          </div>
+          <a class="hero-result" href="#sql">
+            <strong>25 min → 5 s</strong>
+            <span data-i18n="hero-result">How I fixed a report that kept timing out ↘</span>
+          </a>
         </div>
 
         <div class="portrait-plate" data-tilt>
           <div class="plate-head">
-            <span class="plate-dot">Plate 01 — the engineer</span>
-            <span>Scale 1:1</span>
+            <span data-i18n="profile-leonardo" class="plate-dot">Profile · Leonardo</span>
+            <span data-i18n="scale-1-1">Scale 1:1</span>
           </div>
 
           <figure class="plate-frame">
@@ -219,9 +215,9 @@
             <span class="reg reg-tr" aria-hidden="true"></span>
             <span class="reg reg-bl" aria-hidden="true"></span>
             <span class="reg reg-br" aria-hidden="true"></span>
-            <img src="assets/img/portrait.webp" width="1000" height="1250" alt="Portrait of Leonardo Ruoso Vendramini" fetchpriority="high" decoding="async" />
+            <img data-i18n-alt="portrait-alt" src="assets/img/portrait.webp" width="1000" height="1250" alt="Portrait of Leonardo Ruoso Vendramini" fetchpriority="high" decoding="async" />
             <figcaption>
-              <span>
+              <span data-i18n="full-stack-engineer">
                 <span class="caption-name">Leonardo Ruoso Vendramini</span>
                 Full-stack engineer
               </span>
@@ -232,40 +228,40 @@
           </figure>
 
           <div class="plate-foot">
-            <span>Fig. 01 — portrait</span>
+            <span data-i18n="fig-01-portrait">Fig. 01 — portrait</span>
             <span><b style="color:var(--verdigris);font-weight:500">200 OK</b> · Rev. 2026.12</span>
           </div>
 
-          <span class="plate-chip chip-current"><span class="led" aria-hidden="true"></span> Available — backend &amp; full-stack</span>
+          <span data-i18n="available-backend-full-stack" class="plate-chip chip-current"><span class="led" aria-hidden="true"></span> Available — backend &amp; full-stack</span>
         </div>
       </div>
 
       <div class="hero-foot wrap">
-        <a class="scroll-cue" href="#profile"><span class="cue-line" aria-hidden="true"></span> Scroll to inspect</a>
-        <span class="hero-foot-note">Sheet 01 / 07 — scroll to continue</span>
+        <a data-i18n="about-me" class="scroll-cue" href="#profile"><span class="cue-line" aria-hidden="true"></span> About me</a>
+        <span data-i18n="sheet-01-07-scroll-to" class="hero-foot-note">Sheet 01 / 07 — scroll to continue</span>
       </div>
     </section>
 
     <!-- ==================================================================
          PROOF BAND
     =================================================================== -->
-    <section class="proof" aria-label="At a glance">
+    <section data-i18n-aria-label="at-a-glance" class="proof" aria-label="At a glance">
       <div class="proof-grid wrap">
         <div class="proof-item reveal" style="--i:0">
-          <p class="proof-num">11<span class="unit">yrs</span></p>
-          <span class="proof-label">in structural engineering before software</span>
+          <p class="proof-num">5+<span data-i18n="yrs" class="unit">yrs</span></p>
+          <span data-i18n="proof-software" class="proof-label">shipping APIs, interfaces and integrations</span>
         </div>
         <div class="proof-item reveal" style="--i:1">
-          <p class="proof-num">300<span class="unit">×</span></p>
-          <span class="proof-label">faster on a critical report query · 25 min → 5 s</span>
+          <p class="proof-num">≈300<span class="unit">×</span></p>
+          <span data-i18n="proof-report" class="proof-label">faster reporting query at e.Mix</span>
         </div>
         <div class="proof-item reveal" style="--i:2">
-          <p class="proof-num">5<span class="unit">yrs</span></p>
-          <span class="proof-label">shipping APIs, interfaces and integrations</span>
+          <p class="proof-num">&gt;90<span class="unit">%</span></p>
+          <span data-i18n="proof-storage" class="proof-label">less storage used after removing duplicates in automated workflows</span>
         </div>
         <div class="proof-item reveal" style="--i:3">
-          <p class="proof-num">90<span class="unit">%</span></p>
-          <span class="proof-label">less duplicate database and file storage in affected workflows</span>
+          <p class="proof-num">11<span data-i18n="yrs" class="unit">yrs</span></p>
+          <span data-i18n="proof-civil" class="proof-label">in civil engineering and public works</span>
         </div>
       </div>
     </section>
@@ -276,60 +272,82 @@
     <section class="section" id="profile" data-sheet="02" data-label="Profile">
       <div class="wrap">
         <div class="sheet-meta">
-          <span class="sheet-meta-left"><span class="tick" aria-hidden="true"></span> 02 / Profile</span>
-          <span>Sheet 02 / 07</span>
+          <span data-i18n="02-profile" class="sheet-meta-left"><span class="tick" aria-hidden="true"></span> 02 / Profile</span>
+          <span data-i18n="sheet-02-07">Sheet 02 / 07</span>
         </div>
 
         <div class="profile-grid">
-          <div class="profile-title reveal">
-            <h2>Structure first.<br /><em>Then software.</em></h2>
+          <div class="profile-body">
+            <h2 data-i18n="profile-title" class="reveal">How I got <em data-i18n="profile-emphasis">here</em>.</h2>
+            <p data-i18n="profile-intro" class="lead reveal">I started building software for clients in 2021, while still working as a civil engineer.</p>
+            <p data-i18n="profile-construction" class="reveal">I spent 11 years preparing estimates and reviewing progress on municipal construction projects. That experience led me to build Mais Construções.</p>
+            <p data-i18n="profile-emix" class="reveal">At e.Mix, I automated foreign trade queries and improved SQL performance. I’m now studying how to integrate language models into business applications.</p>
           </div>
 
-          <div class="profile-body">
-            <p class="lead reveal">
-              I spent eleven years engineering structures before I started engineering systems.
-              The tools changed; <strong>the thinking didn't.</strong>
-            </p>
-            <p class="reveal" style="--i:1">
-              I began in civil engineering — planning, measuring and delivering public works, budgets
-              and compliance reporting. In 2018 I went back to university for computer engineering,
-              and in 2021 I started building software for clients. The same discipline followed me:
-              understand the load, respect the constraints, document the decision.
-            </p>
-            <p class="reveal" style="--i:2">
-              Most recently, at <strong>e.Mix</strong>, I maintained corporate systems across
-              Classic ASP/VB6, WebForms, MVC and modern .NET — and cut a critical report from
-              ~25 minutes to ~5 seconds. I've shipped REST APIs, refactored Angular interfaces,
-              tuned SQL Server, MySQL and PostgreSQL, and introduced Docker where it made delivery
-              simpler. I like the parts most people skip: tracing a slow query, making a legacy
-              integration safer, turning a vague requirement into a model that holds.
-            </p>
-
-            <blockquote class="pullquote reveal">
-              <p>“Most bugs aren't in the code. They're in the model.”</p>
-              <cite>A lesson from two engineering careers</cite>
-            </blockquote>
+          <div class="education reveal" id="education">
+            <h3 data-i18n="education">Education</h3>
+            <div class="study-current">
+              <span class="study-status" data-i18n="study-status">Postgraduate specialization · In progress</span>
+              <h4 data-i18n="study-program">AI Systems Development and Management</h4>
+              <p>ESIC · CODERS</p>
+              <p class="study-example" data-i18n="study-example">For my coursework, I simulated customer support for Mais Construções. I evaluated 324 responses from three language models and studied when to hand a conversation over to a person.</p>
+            </div>
+            <ul class="study-degrees">
+              <li><strong data-i18n="b-sc-computer-engineering">B.Sc. Computer Engineering</strong><span>Univesp · 2018–2022</span></li>
+              <li><strong data-i18n="b-sc-civil-engineering">B.Sc. Civil Engineering</strong><span>UNIMAR · 2009–2013</span></li>
+            </ul>
           </div>
         </div>
 
-        <dl class="facts">
-          <div class="fact reveal" style="--i:0">
-            <dt>Based in</dt>
-            <dd><b>Marília · SP · Brazil</b>Remote or hybrid, UTC−3</dd>
-          </div>
-          <div class="fact reveal" style="--i:1">
-            <dt>Education</dt>
-            <dd><b>AI Systems · postgraduate</b>ESIC · in progress<br />Computer Engineering · Univesp · 2018–2022</dd>
-          </div>
-          <div class="fact reveal" style="--i:2">
-            <dt>Languages</dt>
-            <dd><b>Portuguese — native</b>English — full professional</dd>
-          </div>
-          <div class="fact reveal" style="--i:3">
-            <dt>Availability</dt>
-            <dd><b>Open to new roles</b>Backend-leaning full-stack · remote</dd>
-          </div>
-        </dl>
+        <div class="ai-studies" id="ai">
+          <h3 data-i18n="ai-heading">Applied AI · Postgraduate studies</h3>
+          <details>
+            <summary>
+              <span data-i18n="ai-model-question">Which model would I choose for a pilot?</span>
+              <small data-i18n="ai-model-sample">3 models · 324 responses</small>
+            </summary>
+            <div class="study-content">
+              <div>
+                <p data-i18n="ai-method">I ran 20 fictional scenarios about inspections and key handovers three times per model. I checked whether each answer matched the available records and gave the customer a clear next step.</p>
+                <p data-i18n="ai-decision">Astra gave 13 more complete answers than Flash, but its estimated cost for the same batch was about 164 times higher. I proposed testing Flash on routine questions and routing document requests and disputed handover dates to staff.</p>
+              </div>
+              <div>
+                <table>
+                  <caption data-i18n="ai-caption">Simulated support · 108 responses per model</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="ai-model">Model</th>
+                      <th scope="col" data-i18n="ai-complete">Complete</th>
+                      <th scope="col" data-i18n="ai-median">Median time</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">GPT-6.3 Astra</th><td>105</td><td data-i18n="ai-astra-time">3.78 s</td></tr>
+                    <tr><th scope="row">DeepSeek Flash</th><td>92</td><td data-i18n="ai-flash-time">2.26 s</td></tr>
+                    <tr><th scope="row">Gemma 4 E4B</th><td>88</td><td data-i18n="ai-gemma-time">14.52 s</td></tr>
+                  </tbody>
+                </table>
+                <p class="study-limit" data-i18n="ai-limit">Timings reflect different test environments. Cost estimates exclude staff time. The pilot has not been tested with live traffic.</p>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>
+              <span data-i18n="ai-prompt-question">How much did the prompt change the answer?</span>
+              <small data-i18n="ai-prompt-sample">5 strategies · 75 responses</small>
+            </summary>
+            <div class="study-content">
+              <div>
+                <p data-i18n="ai-prompt-method">I tested the same 15 customer questions with five prompts for one model. I compared a simple instruction with a role, a fixed structure, examples and explicit rules.</p>
+                <p data-i18n="ai-prompt-result">All five approaches averaged 4.60 out of 5 for completeness and 4.87 for safety. A fixed structure mostly changed the presentation. It did little to address missing information.</p>
+              </div>
+              <div>
+                <p class="study-finding" data-i18n="ai-prompt-example">A customer had already reported the same leak twice. All five answers suggested contacting support again. None told the customer to reference the earlier reports.</p>
+                <p class="study-limit" data-i18n="ai-prompt-next">I recommended explicit rules for handovers and flexible wording. I ran each combination once in a shared session, so the study did not measure repeatability.</p>
+              </div>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -339,167 +357,111 @@
     <section class="section" id="work" data-sheet="03" data-label="Work">
       <div class="wrap">
         <div class="sheet-meta">
-          <span class="sheet-meta-left"><span class="tick" aria-hidden="true"></span> 03 / Selected work</span>
-          <span>Sheet 03 / 07</span>
+          <span data-i18n="03-selected-work" class="sheet-meta-left"><span class="tick" aria-hidden="true"></span> 03 / Selected work</span>
+          <span data-i18n="sheet-03-07">Sheet 03 / 07</span>
         </div>
 
         <header class="section-head">
-          <h2 class="reveal">Built to <em>bear load</em>.</h2>
-          <p class="section-lede reveal" style="--i:1">
-            Three projects that show how I work: a domain-heavy platform, a privacy-first
-            product and an open-source detour. Each one had a different constraint — and
-            the same rule: make it hold.
-          </p>
+          <h2 data-i18n="work-title" class="reveal">Selected <em data-i18n="work-emphasis">projects</em>.</h2>
+          <p data-i18n="work-summary" class="section-lede reveal" style="--i:1">From construction budgets to trade data, these are the problems I worked on and the decisions behind each solution.</p>
         </header>
 
         <div class="work-list">
-          <!-- CASE 01 -->
-          <article class="case reveal">
+          <article class="case reveal" id="mais">
             <div class="case-copy">
               <div class="case-top">
-                <span class="case-no">Case 01</span>
-                <span class="case-cat">Full-stack · Construction</span>
+                <span data-i18n="case-01" class="case-no">Case 01</span>
+                <span data-i18n="full-stack-construction" class="case-cat">Full-stack · Construction</span>
               </div>
-              <h3>Mais Construções</h3>
-              <p class="case-summary">
-                A construction budgeting and management platform: hierarchical budget sheets,
-                SINAPI price references, custom cost compositions, BDI calculations and progress
-                measurements — from the first estimate to the final measurement.
-              </p>
-              <ul class="case-points">
-                <li><b>Domain first.</b> Budgets, price bases and measurements have to reconcile exactly.</li>
-                <li>Layered .NET backend with CQRS, EF Core and Dapper; Angular/Ionic front end.</li>
-                <li>PostgreSQL persistence and Docker-based delivery.</li>
-              </ul>
+              <h3 id="mais-title">Mais Construções</h3>
+              <p data-i18n="mais-summary" class="case-summary">I built a platform that connects each line of a construction estimate to its price reference and the work completed on site.</p>
+              <p data-i18n="mais-decisions" class="case-note">I preserved quoted prices, validated progress claims and reduced database writes when editing large estimates.</p>
               <ul class="chips">
-                <li class="chip">C# / .NET</li>
-                <li class="chip">CQRS</li>
-                <li class="chip">EF Core + Dapper</li>
-                <li class="chip">Angular / Ionic</li>
+                <li class="chip">.NET</li>
+                <li class="chip">Angular</li>
                 <li class="chip">PostgreSQL</li>
-                <li class="chip">Docker</li>
+                <li class="chip">EF Core</li>
+                <li class="chip">Dapper</li>
               </ul>
               <div class="case-actions">
-                <button class="btn btn-sm" type="button" data-case="mais">Open case file</button>
-                <a class="link-mono" href="https://mais-construcoes-dev.netlify.app/" target="_blank" rel="noopener noreferrer">
-                  Live site
-                  <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
-                </a>
+                <button data-i18n="view-case-study" class="btn btn-sm" type="button" data-case="mais" id="mais-open" aria-labelledby="mais-open mais-title" aria-haspopup="dialog">View case study</button>
+                <a data-i18n="live-site" class="link-mono" href="https://mais-construcoes-dev.netlify.app/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+                <a data-i18n="ai-link" class="link-mono" href="#ai">AI studies ↑</a>
               </div>
             </div>
             <div class="case-visual">
-              <div class="browser">
-                <div class="browser-bar">
-                  <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="browser-url">mais-construcoes-dev.netlify.app</span>
-                  <span class="browser-open" aria-hidden="true">
-                    <svg viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
-                  </span>
-                </div>
-                <img src="assets/img/project-mais.webp" width="1440" height="900" alt="Mais Construções landing page with a construction budget dashboard preview" loading="lazy" decoding="async" />
-              </div>
-              <p class="fig-caption"><span class="fig-no">Fig. 02</span><span>Live preview — budget &amp; site management</span></p>
+              <a class="preview" href="assets/img/projects/mais-construcoes-02.webp" target="_blank" rel="noopener noreferrer">
+                <img data-i18n-alt="mais-alt" src="assets/img/projects/mais-construcoes-02.webp" width="1887" height="985" alt="Budget grouped by work package, with CDHU price codes and quantities" loading="lazy" decoding="async" />
+                <span class="fig-caption"><span class="fig-no">Fig. 02</span><span data-i18n="budget-spreadsheet">Budget spreadsheet ↗</span></span>
+              </a>
             </div>
           </article>
 
-          <!-- CASE 02 -->
-          <article class="case case--flip reveal">
+          <article class="case case--flip reveal" id="comex">
             <div class="case-copy">
               <div class="case-top">
-                <span class="case-no">Case 02</span>
+                <span data-i18n="case-02" class="case-no">Case 02</span>
+                <span data-i18n="backend-e-mix-january-2026" class="case-cat">Backend · e.Mix · January 2026</span>
+              </div>
+              <h3 id="comex-title" data-i18n="comex-automation">COMEX automation</h3>
+              <p data-i18n="comex-summary" class="case-summary">I built a .NET 8 bot that creates jobs and processing pipelines for automated queries to Brazil’s Federal Revenue Service.</p>
+              <p data-i18n="comex-purpose" class="case-note">The bot integrates with foreign trade services and feeds the results into the main e.Mix system.</p>
+              <ul class="chips">
+                <li class="chip">.NET 8</li>
+                <li class="chip">REST</li>
+                <li class="chip">MySQL</li>
+                <li class="chip">SQL Server</li>
+                <li class="chip">Azure Pipelines</li>
+              </ul>
+              <div class="case-actions">
+                <button data-i18n="view-case-study" class="btn btn-sm" type="button" data-case="comex" id="comex-open" aria-labelledby="comex-open comex-title" aria-haspopup="dialog">View case study</button>
+              </div>
+            </div>
+            <div class="case-visual">
+              <a class="preview" href="assets/img/projects/comex.webp" target="_blank" rel="noopener noreferrer">
+                <img data-i18n-alt="comex-alt" src="assets/img/projects/comex.webp" width="1536" height="1024" alt="Illustration of a cargo port, documents and a database" loading="lazy" decoding="async" />
+                <span class="fig-caption"><span class="fig-no">Fig. 03</span><span data-i18n="concept-illustration-trade-data">Concept illustration ↗</span></span>
+              </a>
+            </div>
+          </article>
+
+          <article class="case reveal" id="financas">
+            <div class="case-copy">
+              <div class="case-top">
+                <span data-i18n="case-03" class="case-no">Case 03</span>
                 <span class="case-cat">Front-end · Offline-first</span>
               </div>
-              <h3>Finanças Pessoais</h3>
-              <p class="case-summary">
-                A personal finance app that never sends your data anywhere: accounts, transactions,
-                credit cards, budgets and goals live on the device, with charts, PDF reports and
-                import/export.
-              </p>
-              <ul class="case-points">
-                <li><b>Privacy as architecture.</b> No backend, no account, no telemetry.</li>
-                <li>Angular and TypeScript, with Angular Material and ECharts for reporting.</li>
-                <li>Every feature has to work offline and survive a page reload.</li>
-              </ul>
+              <h3 id="financas-title">Meu Bolso</h3>
+              <p data-i18n="finance-summary" class="case-summary">I built a personal finance app that works offline. Transactions, budgets and card balances stay in the browser.</p>
+              <p data-i18n="finance-features" class="case-note">Users can filter transactions, export records and generate monthly PDF reports without signing up.</p>
               <ul class="chips">
                 <li class="chip">Angular</li>
                 <li class="chip">TypeScript</li>
                 <li class="chip">Angular Material</li>
                 <li class="chip">ECharts</li>
-                <li class="chip">Local-first</li>
               </ul>
               <div class="case-actions">
-                <button class="btn btn-sm" type="button" data-case="financas">Open case file</button>
-                <a class="link-mono" href="https://github.com/leorv/app-financas" target="_blank" rel="noopener noreferrer">
-                  Repository
-                  <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
-                </a>
+                <button data-i18n="view-case-study" class="btn btn-sm" type="button" data-case="financas" id="financas-open" aria-labelledby="financas-open financas-title" aria-haspopup="dialog">View case study</button>
+                <a data-i18n="repository" class="link-mono" href="https://github.com/leorv/app-financas" target="_blank" rel="noopener noreferrer">Repository ↗</a>
               </div>
             </div>
             <div class="case-visual">
-              <div class="schematic" role="img" aria-label="Schematic: the Angular interface reads and writes to local device storage, while the server connection is deliberately crossed out">
-                <svg viewBox="0 0 800 500" aria-hidden="true">
-                  <text x="56" y="66" class="s-cap">SCHEMATIC 01 — PERSONAL FINANCE</text>
-                  <text x="56" y="106" class="s-label">DATA NEVER LEAVES THE DEVICE</text>
-
-                  <g class="s-node s-node--accent">
-                    <rect x="56" y="190" width="220" height="96" />
-                    <text x="76" y="230" class="s-label">ANGULAR UI</text>
-                    <text x="76" y="252" class="s-cap">TYPESCRIPT · MATERIAL</text>
-                    <text x="76" y="270" class="s-cap">ECHARTS · PDF EXPORT</text>
-                  </g>
-
-                  <g class="s-node">
-                    <rect x="380" y="190" width="200" height="96" />
-                    <text x="400" y="230" class="s-label">LOCAL STORE</text>
-                    <text x="400" y="252" class="s-cap">BROWSER STORAGE</text>
-                    <text x="400" y="270" class="s-cap">IMPORT / EXPORT</text>
-                  </g>
-
-                  <g class="s-node">
-                    <rect x="664" y="190" width="84" height="96" />
-                    <text x="680" y="230" class="s-label s-label--dim">SERVER</text>
-                    <text x="680" y="252" class="s-cap">NONE</text>
-                  </g>
-
-                  <path class="s-line" d="M276 238h104" />
-                  <path class="s-line" d="M370 232l10 6-10 6" />
-                  <text x="292" y="226" class="s-cap">READ / WRITE</text>
-
-                  <path class="s-line s-line--dash" d="M580 238h84" />
-                  <path class="s-cross" d="M612 222l28 32M640 222l-28 32" />
-                  <text x="580" y="284" class="s-cap">DELIBERATELY ABSENT</text>
-
-                  <path d="M56 340h692" stroke="rgba(237,231,218,.12)" stroke-width="1" />
-                  <text x="56" y="372" class="s-cap">NO ACCOUNT · NO BACKEND · NO TRACKERS</text>
-                  <text x="748" y="372" text-anchor="end" class="s-cap">FIG. 03 / LRV</text>
-
-                  <g stroke="rgba(201,164,107,.35)" stroke-width="1">
-                    <path d="M748 404v-22M737 415h-22" />
-                  </g>
-                </svg>
-              </div>
-              <p class="fig-caption"><span class="fig-no">Fig. 03</span><span>Architecture — local-first by design</span></p>
+              <a class="preview" href="assets/img/projects/meu-bolso-01.webp" target="_blank" rel="noopener noreferrer">
+                <img data-i18n-alt="finance-alt" src="assets/img/projects/meu-bolso-01.webp" width="1903" height="870" alt="Transaction filters and totals for income, expenses and net cash flow" loading="lazy" decoding="async" />
+                <span class="fig-caption"><span class="fig-no">Fig. 04</span><span data-i18n="transaction-history">Transaction history ↗</span></span>
+              </a>
             </div>
           </article>
 
-          <!-- CASE 03 -->
-          <article class="case reveal">
+          <article class="case case--flip reveal" id="clips">
             <div class="case-copy">
               <div class="case-top">
-                <span class="case-no">Case 03</span>
-                <span class="case-cat">Open source · Desktop</span>
+                <span data-i18n="case-04" class="case-no">Case 04</span>
+                <span data-i18n="open-source-desktop" class="case-cat">Open source · Desktop</span>
               </div>
-              <h3>Clips · Desktop Mascots</h3>
-              <p class="case-summary">
-                An offline desktop companion: eight hand-drawn characters that follow your cursor
-                with their eyes, react to clicks and fall asleep when you stop moving. No telemetry,
-                no network, no keylogging.
-              </p>
-              <ul class="case-points">
-                <li><b>Python + PyQt5.</b> Transparent windows, sprite animation and cursor tracking.</li>
-                <li>Draggable mascots, saved preferences, autostart and system-tray controls.</li>
-                <li>Installers for Windows and Linux via PyInstaller, released with GitHub Actions.</li>
-              </ul>
+              <h3 id="clips-title" data-i18n="clips-desktop-mascots">Clips · Desktop Mascots</h3>
+              <p data-i18n="clips-summary" class="case-summary">I built eight desktop mascots that follow the cursor with their eyes, react to clicks and fall asleep when idle. All interactions stay on the device.</p>
+              <p data-i18n="clips-distribution" class="case-note">I packaged the app for Windows and Linux so users can run it without installing Python.</p>
               <ul class="chips">
                 <li class="chip">Python</li>
                 <li class="chip">PyQt5</li>
@@ -508,7 +470,7 @@
                 <li class="chip">Linux + Windows</li>
               </ul>
               <div class="case-actions">
-                <button class="btn btn-sm" type="button" data-case="clips">Open case file</button>
+                <button data-i18n="view-case-study" class="btn btn-sm" type="button" data-case="clips" id="clips-open" aria-labelledby="clips-open clips-title" aria-haspopup="dialog">View case study</button>
                 <a class="link-mono" href="https://github.com/leorv/mascotes-desktop" target="_blank" rel="noopener noreferrer">
                   GitHub
                   <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
@@ -516,14 +478,14 @@
               </div>
             </div>
             <div class="case-visual">
-              <div class="app-plate" role="img" aria-label="Clips desktop mascot: Clippy the paperclip over a folder, shown in an application window">
+              <div data-i18n-aria-label="clips-alt" class="app-plate" role="img" aria-label="Clips desktop mascot: Clippy the paperclip over a folder, shown in an application window">
                 <span class="app-label">Clips v1.0 — desktop</span>
                 <div class="app-window">
                   <img src="assets/img/projects/clips.png" width="306" height="252" alt="" loading="lazy" decoding="async" />
-                  <span class="app-tray"><span class="led" aria-hidden="true"></span> 8 mascots · offline</span>
+                  <span data-i18n="8-mascots-offline" class="app-tray"><span class="led" aria-hidden="true"></span> 8 mascots · offline</span>
                 </div>
               </div>
-              <p class="fig-caption"><span class="fig-no">Fig. 04</span><span>Open source — Python / PyQt5</span></p>
+              <p class="fig-caption"><span class="fig-no">Fig. 05</span><span data-i18n="open-source-python-pyqt5">Open source — Python / PyQt5</span></p>
             </div>
           </article>
         </div>
@@ -531,8 +493,8 @@
         <!-- Archive -->
         <div class="archive">
           <div class="archive-head">
-            <span>Archive / technical studies</span>
-            <a class="link-mono" href="https://github.com/leorv?tab=repositories" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="archive-technical-studies">Archive / technical studies</span>
+            <a data-i18n="more-on-github" class="link-mono" href="https://github.com/leorv?tab=repositories" target="_blank" rel="noopener noreferrer">
               More on GitHub
               <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
             </a>
@@ -540,35 +502,32 @@
           <ul class="archive-list">
             <li class="archive-item">
               <a class="archive-link" href="https://github.com/leorv/QuickBuy-ecommerce" target="_blank" rel="noopener noreferrer">
-                <span class="archive-no">04</span>
+                <span class="archive-no">05</span>
                 <span class="archive-name">QuickBuy</span>
-                <span class="archive-desc">DDD e-commerce with JWT auth, cart, orders and an admin area.</span>
+                <span data-i18n="ddd-e-commerce-with-jwt" class="archive-desc">DDD e-commerce with JWT auth, cart, orders and an admin area.</span>
                 <span class="archive-stack">.NET 8 · Angular 19 · MySQL</span>
                 <span class="archive-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.2" /></svg></span>
               </a>
             </li>
             <li class="archive-item">
               <a class="archive-link" href="https://github.com/leorv/cabeleleila-dsin" target="_blank" rel="noopener noreferrer">
-                <span class="archive-no">05</span>
+                <span class="archive-no">06</span>
                 <span class="archive-name">Cabeleleila</span>
-                <span class="archive-desc">A full salon scheduling app, built end to end as a technical challenge.</span>
+                <span data-i18n="a-full-salon-scheduling-app" class="archive-desc">A full salon scheduling app, built end to end as a technical challenge.</span>
                 <span class="archive-stack">.NET 6 · Angular 16 · MySQL</span>
                 <span class="archive-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.2" /></svg></span>
               </a>
             </li>
             <li class="archive-item">
               <a class="archive-link" href="https://github.com/leorv/angular-springboot-jwt-role-based-auth" target="_blank" rel="noopener noreferrer">
-                <span class="archive-no">06</span>
-                <span class="archive-name">JWT role-based auth</span>
-                <span class="archive-desc">Tokens and roles across Spring Boot, Angular and Firebase — auth vs. authorization.</span>
+                <span class="archive-no">07</span>
+                <span data-i18n="jwt-role-based-auth" class="archive-name">JWT role-based auth</span>
+                <span data-i18n="tokens-and-roles-across-spring" class="archive-desc">Tokens and roles across Spring Boot, Angular and Firebase — auth vs. authorization.</span>
                 <span class="archive-stack">Java · Spring · Angular</span>
                 <span class="archive-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.2" /></svg></span>
               </a>
             </li>
           </ul>
-          <div class="archive-foot">
-            <span class="kicker">More repositories, less polish — the way learning looks</span>
-          </div>
         </div>
       </div>
     </section>
@@ -585,39 +544,35 @@
 
           <div class="sheet-inner">
             <div class="sheet-meta">
-              <span class="sheet-meta-left"><span class="tick" aria-hidden="true"></span> 04 / Experience</span>
-              <span>Sheet 04 / 07</span>
+              <span data-i18n="04-experience" class="sheet-meta-left"><span class="tick" aria-hidden="true"></span> 04 / Experience</span>
+              <span data-i18n="sheet-04-07">Sheet 04 / 07</span>
             </div>
 
             <header class="section-head">
-              <h2 class="reveal">A load <em>history</em>.</h2>
-              <p class="section-lede reveal" style="--i:1">
-                Every chapter added a constraint I still work with: budgets that must reconcile,
-                reports people can trust, systems that have to keep running. The material changed.
-                The standard didn't.
-              </p>
+              <h2 data-i18n="career-title" class="reveal">Work <em data-i18n="career-emphasis">experience</em>.</h2>
+              <p data-i18n="career-summary" class="section-lede reveal" style="--i:1">My recent work has focused on improving SQL performance, automating integrations and keeping legacy applications running.</p>
             </header>
 
             <ol class="tl">
               <li class="tl-item reveal">
                 <div class="tl-aside">
-                  <p class="tl-period">Dec 2025 — Nov 2026 <span class="tl-badge">Most recent</span></p>
+                  <p data-i18n="dec-2025-nov-2026" class="tl-period">Dec 2025 — Nov 2026 <span data-i18n="most-recent" class="tl-badge">Most recent</span></p>
                   <p class="tl-company">e.Mix</p>
                   <p class="tl-place">Campinas, SP</p>
                 </div>
                 <div class="tl-content">
-                  <h3 class="tl-role">Mid-level .NET Developer</h3>
-                  <p class="tl-summary">
-                    Maintained a corporate systems ecosystem spanning four generations of .NET —
-                    and improved the data and integrations behind it.
-                  </p>
+                  <h3 data-i18n="mid-level-net-developer" class="tl-role">Mid-level .NET Developer</h3>
+                  <p data-i18n="emix-summary" class="tl-summary">I maintained business applications ranging from Classic ASP and VB6 to .NET 8, with responsibility for reporting, integrations and production incidents.</p>
+                  <div class="sql-story" id="sql">
+                    <h4 data-i18n="report-title">Reporting query · 25 min → 5 s</h4>
+                    <p data-i18n="report-problem">Every attempt to generate the report timed out. The customer had to open a support ticket each time so our team could run it internally.</p>
+                    <p data-i18n="report-diagnosis">I traced the delay to the SQL the application generated. It nested subqueries several levels deep and called SQL functions that ran additional queries.</p>
+                    <p data-i18n="report-solution">I changed the query builder to use joins in place of selected subqueries. The query returned the same results in about five seconds. The customer could generate the report directly in the application.</p>
+                  </div>
                   <ul class="tl-points">
-                    <li>Cut a critical reporting query from <b>~25 minutes to ~5 seconds</b> while preserving its results.</li>
-                    <li>Eliminated duplicate artifacts from automated queries, cutting database and PDF/JSON storage by <b>more than 90%</b> in the affected workflows.</li>
-                    <li>Fixed integration tasks that ran indefinitely after request failures, cutting processing load by 20%.</li>
-                    <li>Added HTTP 5xx retries to Federal Revenue jobs, fixing cases where only one of three expected credentials was processed.</li>
-                    <li>Resolved production incidents in DUIMP/DUE customs queries; reviewed integration mappings and defined access rules for rate limits and credential protection.</li>
-                    <li>Maintained .NET 8 and legacy Classic ASP/VB6, WebForms and MVC systems; built APIs, handlers and XML/JSON/XLSX integrations over MySQL and SQL Server.</li>
+                    <li data-i18n="emix-comex">I built the .NET 8 automation for foreign trade queries in January 2026. <button data-i18n="view-comex-case" aria-haspopup="dialog" class="story-link" type="button" data-case="comex">View COMEX case ↗</button></li>
+                    <li data-i18n="emix-storage">I eliminated duplicate records and files from automated queries, reducing storage by over 90% in the affected workflows.</li>
+                    <li data-i18n="emix-jobs">I fixed integration jobs that kept running after requests failed, reducing processing load by 20%.</li>
                   </ul>
                   <ul class="chips tl-tags">
                     <li class="chip">C#</li>
@@ -634,19 +589,15 @@
                 <div class="tl-aside">
                   <p class="tl-period">Jan 2021 — Nov 2025</p>
                   <p class="tl-company">Freelance</p>
-                  <p class="tl-place">Marília, SP · remote</p>
+                  <p data-i18n="location-remote" class="tl-place">Marília, SP · remote</p>
                 </div>
                 <div class="tl-content">
-                  <h3 class="tl-role">Software Developer</h3>
-                  <p class="tl-summary">
-                    REST APIs and responsive interfaces delivered end to end for different clients —
-                    from the data model to the screen.
-                  </p>
+                  <h3 data-i18n="software-developer" class="tl-role">Software Developer</h3>
+                  <p data-i18n="freelance-summary" class="tl-summary">I delivered web applications for clients, from relational data models and API contracts to the interfaces that consumed them.</p>
                   <ul class="tl-points">
-                    <li>Built REST APIs in C#, Java, Ruby and Go; applied DDD, CQRS, Repository and Unit of Work in .NET.</li>
-                    <li>Developed responsive Angular and Vue.js applications with TypeScript and Bootstrap; integrated Firebase for real-time data and authentication.</li>
-                    <li>Refactored Angular components and implemented reactive search; documented C# APIs with UML class models.</li>
-                    <li>Worked across SQL Server, MySQL and PostgreSQL; introduced Docker into cloud-bound delivery.</li>
+                    <li data-i18n="freelance-apis">I built REST APIs in C#, Java, Ruby and Go. In .NET projects I separated queries from commands using CQRS.</li>
+                    <li data-i18n="freelance-ui">I refactored Angular components, implemented reactive search and integrated Firebase authentication and live updates.</li>
+                    <li data-i18n="freelance-data">I worked with SQL Server, MySQL and PostgreSQL and introduced Docker for cloud deployments.</li>
                   </ul>
                   <ul class="chips tl-tags">
                     <li class="chip">C#</li>
@@ -661,27 +612,22 @@
 
               <li class="tl-item reveal">
                 <div class="tl-aside">
-                  <p class="tl-period">Jul 2014 — May 2025</p>
+                  <p data-i18n="jul-2014-may-2025" class="tl-period">Jul 2014 — May 2025</p>
                   <p class="tl-company">Prefeitura de Fernão</p>
                   <p class="tl-place">Fernão, SP</p>
                 </div>
                 <div class="tl-content">
-                  <h3 class="tl-role">Civil Engineer</h3>
-                  <p class="tl-summary">
-                    Public construction, from planning to measurement — and the reporting that had
-                    to survive an audit.
-                  </p>
+                  <h3 data-i18n="civil-engineer" class="tl-role">Civil Engineer</h3>
+                  <p data-i18n="civil-summary" class="tl-summary">I managed estimates, schedules and progress measurements for municipal construction projects.</p>
                   <ul class="tl-points">
-                    <li>Prepared cost estimates with CDHU and SINAPI price references; planned schedules and contract amendments for municipal works.</li>
-                    <li>Coordinated technical documentation with state and federal agencies, and produced structured project and financial reports.</li>
-                    <li>Submitted reporting to the São Paulo State Court of Accounts (Audesp) and fed grant databases.</li>
-                    <li>Supervised measurements and contract compliance across public works.</li>
+                    <li data-i18n="civil-pricing">I priced work using CDHU and SINAPI references and checked measured quantities against contracts and amendments.</li>
+                    <li data-i18n="civil-reporting">I coordinated technical documentation with state and federal agencies and reported expenditures to the São Paulo State Court of Accounts.</li>
                   </ul>
                   <ul class="chips tl-tags">
-                    <li class="chip">Project management</li>
+                    <li data-i18n="project-management" class="chip">Project management</li>
                     <li class="chip">SINAPI / CDHU</li>
-                    <li class="chip">Compliance</li>
-                    <li class="chip">Data reporting</li>
+                    <li data-i18n="compliance" class="chip">Compliance</li>
+                    <li data-i18n="data-reporting" class="chip">Data reporting</li>
                   </ul>
                 </div>
               </li>
@@ -689,64 +635,45 @@
               <li class="tl-item reveal">
                 <div class="tl-aside">
                   <p class="tl-period">2006 — 2014</p>
-                  <p class="tl-company">Early field years</p>
+                  <p data-i18n="early-field-years" class="tl-company">Early field years</p>
                   <p class="tl-place">Marília, SP</p>
                 </div>
                 <div class="tl-content">
-                  <h3 class="tl-role">Surveyor, trainee &amp; technical assistant</h3>
-                  <p class="tl-summary">Where precision stopped being an idea and became a habit.</p>
-                  <ul class="tl-points">
-                    <li>Operated total stations and produced CAD drawings for site layouts and construction planning.</li>
-                    <li>Estimated concrete and steel quantities; validated measurements and quality control on site.</li>
-                    <li>Rotational internship across manufacturing, tooling and process engineering at Brudden, Jacto and Ávila Engenharia.</li>
-                  </ul>
-                  <ul class="chips tl-tags">
-                    <li class="chip">Surveying</li>
-                    <li class="chip">CAD</li>
-                    <li class="chip">Cost estimation</li>
-                    <li class="chip">Quality control</li>
-                  </ul>
+                  <h3 data-i18n="surveyor-trainee-technical-assistant" class="tl-role">Surveyor, trainee &amp; technical assistant</h3>
+                  <p data-i18n="survey-summary" class="tl-summary">I surveyed sites, prepared CAD drawings and estimated concrete and steel quantities. I also completed industrial placements at Brudden, Jacto and Ávila Engenharia.</p>
                 </div>
               </li>
             </ol>
 
             <div class="sheet-extras">
-              <div class="extra reveal">
-                <h3>Education</h3>
-                <ul>
-                  <li><strong>Postgraduate — AI Systems</strong><span>ESIC · in progress</span></li>
-                  <li><strong>B.Sc. Computer Engineering</strong><span>Univesp · 2018–2022</span></li>
-                  <li><strong>B.Sc. Civil Engineering</strong><span>UNIMAR · 2009–2013</span></li>
-                </ul>
-              </div>
               <div class="extra reveal" style="--i:1">
-                <h3>Courses</h3>
+                <h3 data-i18n="courses">Courses</h3>
                 <ul>
-                  <li><strong>Angular with ASP.NET Core</strong><span>2022 · Angular, ASP.NET Core, MySQL, Docker</span></li>
+                  <li><strong data-i18n="angular-with-asp-net-core">Angular with ASP.NET Core</strong><span>2022 · Angular, ASP.NET Core, MySQL, Docker</span></li>
                   <li><strong>.NET Developer Bootcamp</strong><span>DIO · 2022</span></li>
-                  <li><strong>Angular Full Course</strong><span>Loiane Groner · 2022</span></li>
-                  <li><strong>C# Complete Course</strong><span>Udemy · 2018</span></li>
+                  <li><strong data-i18n="angular-full-course">Angular Full Course</strong><span>Loiane Groner · 2022</span></li>
+                  <li><strong data-i18n="c-complete-course">C# Complete Course</strong><span>Udemy · 2018</span></li>
                 </ul>
               </div>
               <div class="extra reveal" style="--i:2">
-                <h3>Languages</h3>
+                <h3 data-i18n="languages">Languages</h3>
                 <ul>
-                  <li class="lang-row">Portuguese <span>Native</span></li>
-                  <li class="lang-row">English <span>Full professional</span></li>
+                  <li data-i18n="portuguese" class="lang-row">Portuguese <span data-i18n="native">Native</span></li>
+                  <li data-i18n="english" class="lang-row">English <span data-i18n="full-professional">Full professional</span></li>
                 </ul>
               </div>
             </div>
 
             <dl class="title-block">
-              <div class="tb-row"><dt>Drawing</dt><dd>LRV-PORTFOLIO-2026</dd></div>
-              <div class="tb-row"><dt>Subject</dt><dd>Career / load history</dd></div>
-              <div class="tb-row"><dt>Author</dt><dd>L. R. Vendramini</dd></div>
-              <div class="tb-row"><dt>Date</dt><dd>December 2026</dd></div>
-              <div class="tb-row"><dt>Sheet</dt><dd>04 / 07 — Rev. 2026.12</dd></div>
+              <div class="tb-row"><dt data-i18n="drawing">Drawing</dt><dd>LRV-PORTFOLIO-2026</dd></div>
+              <div class="tb-row"><dt data-i18n="subject">Subject</dt><dd data-i18n="professional-experience">Professional experience</dd></div>
+              <div class="tb-row"><dt data-i18n="author">Author</dt><dd>L. R. Vendramini</dd></div>
+              <div class="tb-row"><dt data-i18n="date">Date</dt><dd data-i18n="december-2026">December 2026</dd></div>
+              <div class="tb-row"><dt data-i18n="sheet">Sheet</dt><dd>04 / 07 — Rev. 2026.12</dd></div>
             </dl>
 
-            <div class="sheet-stamp" aria-hidden="true">
-              Issued for<br /><b>Review</b><br />L. R. V. · 2026
+            <div data-i18n="issued-for" class="sheet-stamp" aria-hidden="true">
+              Issued for<br /><b data-i18n="review">Review</b><br />L. R. V. · 2026
             </div>
           </div>
         </div>
@@ -759,20 +686,17 @@
     <section class="section" id="systems" data-sheet="05" data-label="Systems">
       <div class="wrap">
         <div class="sheet-meta">
-          <span class="sheet-meta-left"><span class="tick" aria-hidden="true"></span> 05 / Systems</span>
-          <span>Sheet 05 / 07</span>
+          <span data-i18n="05-systems" class="sheet-meta-left"><span class="tick" aria-hidden="true"></span> 05 / Technologies</span>
+          <span data-i18n="sheet-05-07">Sheet 05 / 07</span>
         </div>
 
         <header class="section-head">
-          <h2 class="reveal">A stack with a <em>load path</em>.</h2>
-          <p class="section-lede reveal" style="--i:1">
-            I work across the whole path — interface, services, data and the pipeline that ships
-            them. Select a layer to see what I use there, and what I expect from it.
-          </p>
+          <h2 data-i18n="tools-title" class="reveal">Tools I <em data-i18n="tools-emphasis">use</em>.</h2>
+          <p data-i18n="tools-summary" class="section-lede reveal" style="--i:1">Select a layer to see the tools I use and how I apply them in my projects.</p>
         </header>
 
         <div class="systems-grid">
-          <div class="systems-tabs" role="tablist" aria-label="System layers" aria-orientation="vertical">
+          <div data-i18n-aria-label="system-layers" class="systems-tabs" role="tablist" aria-label="System layers" aria-orientation="vertical">
             <button class="layer" type="button" role="tab" id="tab-interface" aria-controls="panel-interface" aria-selected="false" tabindex="-1">
               <span class="layer-no">L4</span>
               <span class="layer-name">Interface</span>
@@ -780,17 +704,17 @@
             </button>
             <button class="layer" type="button" role="tab" id="tab-services" aria-controls="panel-services" aria-selected="true" tabindex="0">
               <span class="layer-no">L3</span>
-              <span class="layer-name">Services</span>
+              <span data-i18n="services" class="layer-name">Services</span>
               <span class="layer-tech">C# · .NET · APIs</span>
             </button>
             <button class="layer" type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">
               <span class="layer-no">L2</span>
-              <span class="layer-name">Data</span>
+              <span data-i18n="data" class="layer-name">Data</span>
               <span class="layer-tech">SQL · EF · Dapper</span>
             </button>
             <button class="layer" type="button" role="tab" id="tab-platform" aria-controls="panel-platform" aria-selected="false" tabindex="-1">
               <span class="layer-no">L1</span>
-              <span class="layer-name">Platform</span>
+              <span data-i18n="platform" class="layer-name">Platform</span>
               <span class="layer-tech">Docker · CI/CD</span>
             </button>
           </div>
@@ -798,17 +722,13 @@
           <div class="systems-panels">
             <div class="layer-panel" role="tabpanel" id="panel-interface" aria-labelledby="tab-interface" tabindex="0">
               <p class="panel-kicker">L4 / Interface</p>
-              <h3>The surface people touch.</h3>
-              <p>
-                Angular, TypeScript and the discipline of not making someone wait. I build
-                interfaces for data-heavy systems, where loading, empty, error and slow states
-                matter as much as the happy path.
-              </p>
+              <h3 data-i18n="data-heavy-interfaces">Data-heavy interfaces</h3>
+              <p data-i18n="tools-ui">I use Angular and RxJS for reactive search, filters and forms. In Meu Bolso, users can check individual transactions behind a monthly balance.</p>
               <dl class="spec">
-                <div><dt>Primary</dt><dd>Angular · Vue.js · TypeScript · RxJS</dd></div>
-                <div><dt>Rendering</dt><dd>HTML/CSS · Bootstrap · Tailwind · Angular Material</dd></div>
-                <div><dt>Behaviour</dt><dd>Reactive search · component refactors · AJAX</dd></div>
-                <div><dt>Obsession</dt><dd>Perceived performance and honest states</dd></div>
+                <div><dt data-i18n="primary">Primary</dt><dd>Angular · Vue.js · TypeScript · RxJS</dd></div>
+                <div><dt data-i18n="rendering">Rendering</dt><dd>HTML/CSS · Bootstrap · Tailwind · Angular Material</dd></div>
+                <div><dt data-i18n="behaviour">Behaviour</dt><dd data-i18n="reactive-search-component-refactors-ajax">Reactive search · component refactors · AJAX</dd></div>
+                <div><dt data-i18n="focus">Focus</dt><dd data-i18n="loading-empty-and-error-states">Loading, empty and error states</dd></div>
               </dl>
               <ul class="chips">
                 <li class="chip">Angular</li>
@@ -819,46 +739,37 @@
                 <li class="chip">Bootstrap</li>
                 <li class="chip">HTML / CSS</li>
               </ul>
-              <p class="panel-note"><b>→</b> A fast screen is a design decision, not a framework feature.</p>
             </div>
 
             <div class="layer-panel is-active" role="tabpanel" id="panel-services" aria-labelledby="tab-services" tabindex="0">
-              <p class="panel-kicker">L3 / Services</p>
-              <h3>The part I like most.</h3>
-              <p>
-                Contracts, handlers and the unglamorous middle where a request becomes a reliable
-                answer. I've worked in modern .NET and inside legacy ASP — the language changes,
-                the rigor doesn't.
-              </p>
+              <p data-i18n="l3-services" class="panel-kicker">L3 / Services</p>
+              <h3 data-i18n="apis-and-background-jobs">APIs and background jobs</h3>
+              <p data-i18n="tools-services">I build REST APIs and background jobs in C#. My work ranges from integrating legacy applications to separating business rules from external services in .NET 8.</p>
               <dl class="spec">
                 <div><dt>Runtime</dt><dd>C# · .NET Framework / Core / 8 · Java · Ruby · Go</dd></div>
                 <div><dt>Web</dt><dd>ASP.NET · MVC · WebForms · handlers (.ashx)</dd></div>
-                <div><dt>Patterns</dt><dd>DDD · CQRS · Repository · Unit of Work · JWT</dd></div>
-                <div><dt>Contracts</dt><dd>REST APIs · XML · JSON · XLSX · scrapers</dd></div>
+                <div><dt data-i18n="patterns">Patterns</dt><dd>DDD · CQRS · Repository · Unit of Work · JWT</dd></div>
+                <div><dt data-i18n="contracts">Contracts</dt><dd data-i18n="rest-apis-xml-json-xlsx">REST APIs · XML · JSON · XLSX · scrapers</dd></div>
               </dl>
               <ul class="chips">
                 <li class="chip">C#</li>
                 <li class="chip">.NET</li>
                 <li class="chip">ASP.NET Core</li>
                 <li class="chip">DDD / CQRS</li>
-                <li class="chip">REST APIs</li>
+                <li data-i18n="rest-apis" class="chip">REST APIs</li>
                 <li class="chip">JWT</li>
               </ul>
-              <p class="panel-note"><b>→</b> Legacy is a requirement. It still has to be correct.</p>
             </div>
 
             <div class="layer-panel" role="tabpanel" id="panel-data" aria-labelledby="tab-data" tabindex="0">
-              <p class="panel-kicker">L2 / Data</p>
-              <h3>Where performance is decided.</h3>
-              <p>
-                SQL Server, MySQL and PostgreSQL, with EF Core or Dapper where they fit. Most of
-                the performance work I do starts here, in the query plan — not in the UI.
-              </p>
+              <p data-i18n="l2-data" class="panel-kicker">L2 / Data</p>
+              <h3 data-i18n="sql-performance">SQL performance</h3>
+              <p data-i18n="tools-sql">When a report slows down, I look at the generated SQL, execution plan and volume of data. I compare the results as well as the elapsed time.</p>
               <dl class="spec">
-                <div><dt>Engines</dt><dd>SQL Server · MySQL · PostgreSQL</dd></div>
-                <div><dt>Access</dt><dd>EF Core · Dapper · Entity Framework · ADO.NET</dd></div>
-                <div><dt>Practice</dt><dd>Query tuning · data modelling · UML documentation</dd></div>
-                <div><dt>Result</dt><dd>A 25-minute report in ~5 seconds</dd></div>
+                <div><dt data-i18n="engines">Engines</dt><dd>SQL Server · MySQL · PostgreSQL</dd></div>
+                <div><dt data-i18n="access">Access</dt><dd>EF Core · Dapper · Entity Framework · ADO.NET</dd></div>
+                <div><dt data-i18n="practice">Practice</dt><dd data-i18n="query-tuning-data-modelling-uml">Query tuning · data modelling · UML documentation</dd></div>
+                <div><dt data-i18n="result">Result</dt><dd data-i18n="a-25-minute-report-in">A 25-minute report in ~5 seconds</dd></div>
               </dl>
               <ul class="chips">
                 <li class="chip">SQL Server</li>
@@ -866,23 +777,19 @@
                 <li class="chip">PostgreSQL</li>
                 <li class="chip">EF Core</li>
                 <li class="chip">Dapper</li>
-                <li class="chip">Query tuning</li>
+                <li data-i18n="query-tuning" class="chip">Query tuning</li>
               </ul>
-              <p class="panel-note"><b>→</b> Same result, 300× faster. Measure it before you claim it.</p>
             </div>
 
             <div class="layer-panel" role="tabpanel" id="panel-platform" aria-labelledby="tab-platform" tabindex="0">
-              <p class="panel-kicker">L1 / Platform</p>
-              <h3>How it ships and stays up.</h3>
-              <p>
-                Git, Docker, GitLab CI/CD and cloud delivery, plus the habit of reproducing a
-                problem before changing it. Reliability is mostly what you do before the incident.
-              </p>
+              <p data-i18n="l1-platform" class="panel-kicker">L1 / Platform</p>
+              <h3 data-i18n="build-and-delivery">Build and delivery</h3>
+              <p data-i18n="tools-delivery">I use Docker for reproducible environments, Azure Pipelines and GitLab CI/CD for delivery, and GitHub Actions to package Clips for Windows and Linux.</p>
               <dl class="spec">
-                <div><dt>Source</dt><dd>Git · GitHub · GitLab · pull requests</dd></div>
-                <div><dt>Ship</dt><dd>Docker · Docker Compose · GitLab CI/CD</dd></div>
-                <div><dt>Cloud</dt><dd>DigitalOcean · Azure · Linux</dd></div>
-                <div><dt>Habit</dt><dd>Reproduce → measure → change → verify</dd></div>
+                <div><dt data-i18n="source">Source</dt><dd>Git · GitHub · GitLab · pull requests</dd></div>
+                <div><dt data-i18n="ship">Ship</dt><dd>Docker · GitLab CI/CD · Azure Pipelines</dd></div>
+                <div><dt data-i18n="cloud">Cloud</dt><dd>DigitalOcean · Azure · Linux</dd></div>
+                <div><dt data-i18n="habit">Habit</dt><dd data-i18n="reproduce-measure-change-verify">Reproduce → measure → change → verify</dd></div>
               </dl>
               <ul class="chips">
                 <li class="chip">Git / GitHub</li>
@@ -890,30 +797,12 @@
                 <li class="chip">GitLab CI</li>
                 <li class="chip">Linux</li>
                 <li class="chip">DigitalOcean</li>
-                <li class="chip">Scrum</li>
+                <li class="chip">Azure Pipelines</li>
               </ul>
-              <p class="panel-note"><b>→</b> If it can't be reproduced, it can't be fixed.</p>
             </div>
           </div>
         </div>
 
-        <div class="principles">
-          <article class="principle reveal">
-            <span class="p-no">01</span>
-            <h3>Measure before changing.</h3>
-            <p>Reproduce the problem, profile it, then touch the code. Intuition is a hypothesis, not a fix.</p>
-          </article>
-          <article class="principle reveal" style="--i:1">
-            <span class="p-no">02</span>
-            <h3>Make the contract explicit.</h3>
-            <p>Names, types, docs and error states are part of the design — especially across a boundary.</p>
-          </article>
-          <article class="principle reveal" style="--i:2">
-            <span class="p-no">03</span>
-            <h3>Leave it easier to change.</h3>
-            <p>The next person is part of the requirement. Legacy is a constraint, not an excuse.</p>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -924,24 +813,23 @@
       <div class="wrap">
         <div class="sheet-meta">
           <span class="sheet-meta-left"><span class="tick" aria-hidden="true"></span> 06 / Console</span>
-          <span>Sheet 06 / 07</span>
+          <span data-i18n="sheet-06-07">Sheet 06 / 07</span>
         </div>
 
         <header class="section-head">
-          <h2 class="reveal">Ask the system <em>directly</em>.</h2>
-          <p class="section-lede reveal" style="--i:1">
-            A small shell for the parts of a CV that don't fit in bullets. Type <strong>help</strong>,
-            use a suggestion, or just poke at it. Nothing here leaves your browser.
-          </p>
+          <h2 data-i18n="portfolio" class="reveal">Portfolio <em data-i18n="terminal">terminal</em>.</h2>
+          <p data-i18n="console-help" class="section-lede reveal" style="--i:1">Try a command below or type help to see all options. Commands run in your browser.</p>
         </header>
 
         <div class="console-wrap reveal">
           <div class="console-hints" id="terminal-help">
-            <span class="console-hints-label">Try</span>
+            <span data-i18n="try" class="console-hints-label">Try</span>
             <button class="hint" type="button" data-cmd="whoami">whoami</button>
             <button class="hint" type="button" data-cmd="stack">stack</button>
             <button class="hint" type="button" data-cmd="experience">experience</button>
             <button class="hint" type="button" data-cmd="projects">projects</button>
+            <button class="hint" type="button" data-cmd="education">education</button>
+            <button class="hint" type="button" data-cmd="ai">ai</button>
             <button class="hint" type="button" data-cmd="contact">contact</button>
             <button class="hint" type="button" data-cmd="help">help</button>
           </div>
@@ -953,31 +841,31 @@
               <span class="console-status"><span class="led" aria-hidden="true"></span> Online</span>
             </div>
 
-            <div class="console-body" id="terminal-output" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0">
-              <div class="t-line t-dim">Portfolio shell v1.0.0 — static, no cookies, no trackers.</div>
-              <div class="t-line t-dim">Type <span class="t-key">help</span> for commands, or click a suggestion above.</div>
+            <div data-i18n-aria-label="terminal-output" class="console-body" id="terminal-output" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0">
+              <div data-i18n="portfolio-shell-v1-0-0" class="t-line t-dim">Portfolio shell v1.0.0 — static, no cookies, no trackers.</div>
+              <div class="t-line t-dim"><span data-i18n="type">Type</span> <span class="t-key">help</span> <span data-i18n="for-commands-or-click-a">for commands, or click a suggestion above.</span></div>
               <div class="t-gap"></div>
               <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">whoami</span></div>
-              <div class="t-line">Leonardo Ruoso Vendramini — full-stack software engineer.</div>
-              <div class="t-line t-dim">Civil engineer for 11 years. Writing software since 2018, professionally since 2021.</div>
-              <div class="t-line t-dim">Most recently at e.Mix. Open to backend and full-stack roles.</div>
+              <div data-i18n="console-name" class="t-line">Leonardo Ruoso Vendramini — full-stack software engineer.</div>
+              <div data-i18n="console-intro" class="t-line t-dim">Building software professionally since 2021. Focused on .NET, SQL and Angular.</div>
+              <div data-i18n="console-emix" class="t-line t-dim">Most recently at e.Mix. Open to backend and full-stack roles.</div>
               <div class="t-gap"></div>
-              <div class="t-line t-dim">Try <span class="t-key">stack</span>, <span class="t-key">projects</span>, <span class="t-key">experience</span> — or type <span class="t-key">sudo hire-me</span>.</div>
+              <div class="t-line t-dim"><span data-i18n="try">Try</span> <span class="t-key">stack</span>, <span class="t-key">projects</span>, <span class="t-key">experience</span> <span data-i18n="or-type">— or type</span> <span class="t-key">sudo hire-me</span>.</div>
             </div>
 
             <form class="console-input-row" id="terminal-form" autocomplete="off">
-              <label class="sr-only" for="terminal-input">Terminal command</label>
+              <label data-i18n="terminal-command" class="sr-only" for="terminal-input">Terminal command</label>
               <span class="t-prompt" aria-hidden="true">leonardo@portfolio:~$</span>
-              <input id="terminal-input" name="command" type="text" placeholder="type a command…" spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="terminal-help" />
-              <button class="console-submit" type="submit" aria-label="Run command">
+              <input data-i18n-placeholder="type-a-command" id="terminal-input" name="command" type="text" placeholder="type a command…" spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="terminal-keys" />
+              <button data-i18n-aria-label="run-command" class="console-submit" type="submit" aria-label="Run command">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
               </button>
             </form>
           </div>
 
           <div class="console-meta">
-            <span>↑ ↓ history · tab completes · type clear to reset</span>
-            <span>Static front end — no command touches a server</span>
+            <span id="terminal-keys" data-i18n="terminal-keys">↑ ↓ history · Tab completes · Esc moves forward · Shift + Tab moves back</span>
+            <span data-i18n="type-clear-to-reset">Type clear to reset</span>
           </div>
         </div>
       </div>
@@ -989,35 +877,30 @@
     <section class="section section-contact" id="contact" data-sheet="07" data-label="Contact">
       <div class="wrap">
         <div class="sheet-meta">
-          <span class="sheet-meta-left"><span class="tick" aria-hidden="true"></span> 07 / Contact</span>
-          <span>Sheet 07 / 07</span>
+          <span data-i18n="07-contact" class="sheet-meta-left"><span class="tick" aria-hidden="true"></span> 07 / Contact</span>
+          <span data-i18n="sheet-07-07">Sheet 07 / 07</span>
         </div>
 
         <div class="contact-grid">
           <div class="contact-copy">
-            <h2 class="reveal">Let's build something that <em>holds</em>.</h2>
-            <p class="reveal" style="--i:1">
-              I'm available for backend and full-stack roles — particularly .NET systems, APIs,
-              data-heavy products and the interfaces that make them make sense. Open to remote
-              and hybrid teams, and happy to talk about anything on this sheet. Email is the
-              fastest way to reach me.
-            </p>
+            <h2 data-i18n="contact-title" class="reveal">Let’s <em data-i18n="contact-emphasis">talk.</em></h2>
+            <p data-i18n="contact-summary" class="reveal" style="--i:1">I’m open to remote and hybrid backend or full-stack roles. If your team works with .NET, integrations or data-intensive applications, I’d love to hear from you.</p>
             <div class="contact-email-row reveal" style="--i:2">
               <a class="contact-email" href="mailto:leonardo_vendramini@hotmail.com">leonardo_vendramini@hotmail.com</a>
-              <button class="copy-btn" type="button" data-copy-email aria-label="Copy email address">
+              <button data-i18n-aria-label="copy-email-address" data-i18n="copy" class="copy-btn" type="button" data-copy-email aria-label="Copy email address">
                 <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.1" /><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2H3.5A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" fill="none" stroke="currentColor" stroke-width="1.1" /></svg>
                 Copy
               </button>
             </div>
             <div class="contact-meta reveal" style="--i:3">
-              <span>Marília · SP · Brazil</span>
+              <span data-i18n="location">Marília · SP · Brazil</span>
               <span>UTC−3</span>
-              <span>Remote-friendly</span>
+              <span data-i18n="remote-friendly">Remote-friendly</span>
             </div>
           </div>
 
           <div class="contact-links reveal" style="--i:2">
-            <p class="contact-links-label">Direct channels</p>
+            <p data-i18n="direct-channels" class="contact-links-label">Direct channels</p>
             <a class="contact-link" href="https://www.linkedin.com/in/leorv/" target="_blank" rel="noopener noreferrer">
               <span class="cl-label">LinkedIn</span>
               <span class="cl-value">in/leorv</span>
@@ -1030,16 +913,16 @@
             </a>
             <a class="contact-link" href="assets/resume/Leonardo-English.pdf" download>
               <span class="cl-label">CV — EN</span>
-              <span class="cl-value">PDF · one page</span>
+              <span data-i18n="pdf-one-page" class="cl-value">PDF · one page</span>
               <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
             </a>
             <a class="contact-link" href="assets/resume/Leonardo-PT-BR.pdf" download>
               <span class="cl-label">CV — PT</span>
-              <span class="cl-value">PDF · one page</span>
+              <span data-i18n="pdf-one-page" class="cl-value">PDF · one page</span>
               <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
             </a>
             <a class="contact-link" href="mailto:leonardo_vendramini@hotmail.com">
-              <span class="cl-label">Email</span>
+              <span data-i18n="email-2" class="cl-label">Email</span>
               <span class="cl-value">leonardo_vendramini@hotmail.com</span>
               <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11v7h-11zM3 5l5 4 5-4" fill="none" stroke="currentColor" stroke-width="1.1" /></svg>
             </a>
@@ -1052,19 +935,19 @@
   <footer class="site-footer" id="footer">
     <div class="wrap">
       <dl class="footer-block">
-        <div class="fb-cell"><dt>Project</dt><dd>Personal portfolio / 2026</dd></div>
-        <div class="fb-cell"><dt>Author</dt><dd>Leonardo Ruoso Vendramini</dd></div>
-        <div class="fb-cell"><dt>Role</dt><dd>Full-stack software engineer</dd></div>
-        <div class="fb-cell"><dt>Sheet</dt><dd>07 / 07 — Rev. 2026.12</dd></div>
+        <div class="fb-cell"><dt data-i18n="project">Project</dt><dd data-i18n="personal-portfolio-2026">Personal portfolio / 2026</dd></div>
+        <div class="fb-cell"><dt data-i18n="author">Author</dt><dd>Leonardo Ruoso Vendramini</dd></div>
+        <div class="fb-cell"><dt data-i18n="role">Role</dt><dd data-i18n="full-stack-software-engineer">Full-stack software engineer</dd></div>
+        <div class="fb-cell"><dt data-i18n="sheet">Sheet</dt><dd>07 / 07 — Rev. 2026.12</dd></div>
       </dl>
 
       <div class="footer-bottom">
-        <p class="footer-note">© <span id="year">2026</span> Leonardo R. Vendramini · Built by hand with HTML, CSS and vanilla JS.</p>
+        <p data-i18n="footer-credit" class="footer-note">© <span id="year">2026</span> Leonardo R. Vendramini · Built by hand with HTML, CSS and vanilla JS.</p>
         <div class="footer-links">
           <a href="https://github.com/leorv" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/leorv/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="history/" title="The previous version of this portfolio">Previous version</a>
-          <a class="to-top" href="#top">Back to sheet 01
+          <a data-i18n-title="the-previous-version-of-this" data-i18n="previous-version" href="history/" title="The previous version of this portfolio">Previous version</a>
+          <a data-i18n="back-to-sheet-01" class="to-top" href="#top">Back to sheet 01
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
           </a>
         </div>
@@ -1073,28 +956,32 @@
   </footer>
 
   <!-- Command palette -->
-  <dialog class="palette" id="palette" aria-label="Quick navigation">
+  <dialog data-i18n-aria-label="quick-navigation" class="palette" id="palette" aria-label="Quick navigation">
     <div class="palette-panel">
       <div class="palette-search">
         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.2" /><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.2" fill="none" /></svg>
-        <input type="text" id="palette-input" placeholder="Jump to a section or run an action…" autocomplete="off" spellcheck="false" aria-label="Search sections and actions" aria-controls="palette-list" />
+        <input data-i18n-aria-label="search-sections-and-actions" data-i18n-placeholder="jump-to-a-section-or" type="text" id="palette-input" placeholder="Jump to a section or run an action…" autocomplete="off" spellcheck="false" aria-label="Search sections and actions" aria-controls="palette-list" />
         <span class="palette-esc">esc</span>
       </div>
-      <div class="palette-list" id="palette-list" role="listbox" aria-label="Results"></div>
+      <div data-i18n-aria-label="results" class="palette-list" id="palette-list" role="listbox" aria-label="Results"></div>
       <div class="palette-foot">
-        <span><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>↵</kbd> open</span>
-        <span>⌘K / Ctrl K to close</span>
+        <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="navigate">navigate ·</span> <kbd>↵</kbd> <span data-i18n="open">open</span></span>
+        <span data-i18n="k-ctrl-k-to-close">⌘K / Ctrl K to close</span>
       </div>
     </div>
   </dialog>
 
   <!-- Case study dialog -->
-  <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-dialog-title" aria-label="Case file">
-    <div class="case-sheet">
-      <button class="case-close" type="button" data-close-case>
+  <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-dialog-title">
+    <div class="case-toolbar">
+      <div class="case-dialog-meta"></div>
+      <button data-i18n="close" class="case-close" type="button" data-close-case>
         Close
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
       </button>
+    </div>
+    <div class="case-sheet" tabindex="0" role="region" aria-labelledby="case-dialog-title">
+      <h2 id="case-dialog-title">Case study</h2>
       <div id="case-dialog-content"></div>
     </div>
   </dialog>
@@ -1102,6 +989,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/i18n.js"></script>
+  <script src="js/cases.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

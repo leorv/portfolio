@@ -26,6 +26,7 @@ css/
   sections.css             experience sheet, systems, console, contact, dialogs, footer
 js/
   app.js                   palette, case files, tabs, terminal, reveal, scroll UI
+  portrait.js              portrait slider and animated code rain
   cases.js                 bilingual project details, screenshots and calculation example
   i18n.js                  PT-BR layer: static copy map, UI strings, palette, meta
 assets/
@@ -61,10 +62,12 @@ robots.txt, sitemap.xml
   and `project 1` through `project 4` to access the same studies as the cards.
   Drag the bottom-right grip to resize the terminal or focus it and use the arrow keys.
   Click the grip or press Enter on it to restore the default size.
-- **Portrait** — move the pointer across the photo or drag on touch to reveal a
-  technical drawing made from the same WebP with an SVG filter. Keyboard users can
-  focus the slider and use the arrow keys, Home for the drawing and End or Escape
-  for the photo. The footer shows the pointer position as percentages.
+- **Portrait** — move the pointer left across the photo or drag on touch to reveal
+  falling code and illuminated circuits. The arrow keys adjust the slider, Home
+  reveals the digital portrait and End or Escape restores the original. The rain
+  pauses when hidden and stays still with reduced motion. The SVG silhouette in
+  `index.html` and `assets/img/portrait-circuits.svg` follow the framing of
+  `leonardo.webp`. Adjust both if you change the portrait.
 - **Editorial details** — sheet rail, progress line and reveal-on-scroll.
   Motion effects respect `prefers-reduced-motion`.
 

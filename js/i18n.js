@@ -29,7 +29,7 @@ window.LRV_I18N = {
     "download-cv": "Baixar CV",
     "hero-result": "Como resolvi o timeout de um relatório ↘",
     "fig-01-portrait": "Fig. 01 — retrato",
-    "portrait-control": "Porcentagem da foto, do desenho à fotografia",
+    "portrait-control": "Porcentagem da foto, da chuva de código ao retrato original",
     "portrait-alt": "Retrato de Leonardo Ruoso Vendramini",
     "available-backend-full-stack": "Disponível — backend e full-stack",
     "about-me": "Sobre mim",

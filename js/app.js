@@ -338,53 +338,6 @@
   }
 
   /* ----------------------------------------------------------------------
-     Portrait drawing: hover to inspect, or use the native range on touch
-     and keyboard. The photo and its filtered copy share the same source.
-  ---------------------------------------------------------------------- */
-  const portrait = $(".portrait-plate");
-  if (portrait) {
-    const control = $(".plate-control", portrait);
-    const readout = $(".plate-readout", portrait);
-    const digits = (n) => String(n).padStart(3, "0");
-    control.hidden = false;
-
-    function scan(level = 50) {
-      const cut = control.valueAsNumber;
-      portrait.style.setProperty("--cut", cut + "%");
-      portrait.style.setProperty("--level", level + "%");
-      readout.textContent = "X " + digits(cut) + " Y " + digits(level);
-      portrait.classList.toggle("is-scanning", cut < 100);
-    }
-
-    function closeScan() {
-      control.value = "100";
-      scan();
-    }
-
-    let pointerLevel = 50;
-    function trackPointer(event) {
-      const rect = control.getBoundingClientRect();
-      pointerLevel = clamp(Math.round(100 * (event.clientY - rect.top) / rect.height), 0, 100);
-      // Range inputs already handle dragging. Only hover needs a manual value.
-      if (event.pointerType === "mouse" && !event.buttons) {
-        control.value = String(100 * (event.clientX - rect.left) / rect.width);
-      }
-      scan(pointerLevel);
-    }
-    control.addEventListener("pointerdown", trackPointer);
-    control.addEventListener("pointermove", trackPointer);
-    control.addEventListener("pointerleave", (event) => {
-      if (event.pointerType === "mouse") closeScan();
-    });
-    control.addEventListener("input", () => scan(pointerLevel));
-    control.addEventListener("blur", closeScan);
-    control.addEventListener("keydown", (event) => {
-      pointerLevel = 50;
-      if (event.key === "Escape") closeScan();
-    });
-  }
-
-  /* ----------------------------------------------------------------------
      Systems: accessible tabs
   ---------------------------------------------------------------------- */
   const tabs = $$(".layer[role='tab']");

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1122 1346.4" fill="none">
+  <defs>
+    <linearGradient id="trace" x1="0" x2="1" y1="1" y2=".3">
+      <stop stop-color="#10ff7d" stop-opacity=".1"/>
+      <stop offset=".44" stop-color="#00ff98"/>
+      <stop offset=".78" stop-color="#77ffef" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#01ffa2"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#ebfff4"/>
+      <stop offset=".12" stop-color="#45ffd0" stop-opacity=".92"/>
+      <stop offset=".35" stop-color="#00ff91" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#00ff84" stop-opacity="0"/>
+    </radialGradient>
+    <g id="via">
+      <circle r="7" stroke="#66ffd2" stroke-width="2"/>
+      <circle r="3" fill="#a2ffe1"/>
+    </g>
+    <g id="led">
+      <circle r="34" fill="url(#bloom)"/>
+      <circle r="4" fill="white"/>
+    </g>
+
+    <!-- Copper paths fan out from the die, climbing back up the collar. -->
+    <g id="bus">
+      <path d="M518 947H460L383 870M518 961H439L352 874H297L265 842V749
+               M518 975H419L332 888H265L217 936H146L109 973V1075
+               M518 989H404L317 902H288L238 952H163L125 990V1101
+               M518 1003H390L323 936H284L251 969H185L143 1011V1172"/>
+      <path d="M516 1021H388L337 970H302L269 1003H225L178 1050V1186
+               M509 1034H379L340 995H307L269 1033H238L206 1065V1234
+               M358 1034L337 1013H315L206 1122M149 918H211L255 874M91 1055V947L134 904H188L219 873V805"/>
+      <path d="M337 788V824L355 842
+               M514 1017L476 1055V1148M534 1017L496 1055V1207M548 1020V1097L523 1122"/>
+    </g>
+    <g id="side">
+      <use href="#bus" stroke="url(#trace)" stroke-width="2.4"/>
+      <use href="#bus" stroke="#53ffc7" stroke-width="6" opacity=".08"/>
+      <path d="M454 940L384 870M513 975H420L333 888H306M183 952H164L125 991V1010M265 812V758" stroke="#afffea" stroke-width="3.5"/>
+      <path d="M299 860V835L327 807V686M274 851V762L254 742V688
+               M67 1049V958L93 932V847M251 1079V1195M60 808L113 861H181L197 845V682M400 1054L435 1089V1186"
+            stroke="#00ffac" stroke-width="2" opacity=".54"/>
+      <path d="M317 861L287 831M281 840L301 860M313 842L331 860M268 992L301 959H339M225 1021H265L303 983" stroke="#80ffcc" stroke-width="5" opacity=".55"/>
+      <use href="#via" x="383" y="870"/>
+      <use href="#via" x="337" y="788"/>
+      <use href="#via" x="265" y="749"/>
+      <use href="#via" x="219" y="805"/>
+      <use href="#via" x="358" y="1034"/>
+      <use href="#via" x="251" y="1079"/>
+      <use href="#led" x="265" y="842"/>
+      <use href="#led" x="333" y="888"/>
+      <use href="#led" x="163" y="952"/>
+      <use href="#led" x="439" y="961"/>
+      <path d="M500 947H524M500 961H524M500 975H524M500 989H524M500 1003H524" stroke="#c3ffe7" stroke-width="6"/>
+    </g>
+  </defs>
+  <use href="#side"/>
+  <use href="#side" transform="translate(1122 0) scale(-1 1)"/>
+  <g transform="translate(561 975)">
+    <circle r="140" fill="url(#bloom)" opacity=".6"/>
+    <rect x="-44" y="-44" width="88" height="88" rx="5" stroke="#03ffb1" stroke-width="3"/>
+    <rect x="-34" y="-34" width="68" height="68" stroke="#bfffea" stroke-width="2"/>
+    <path d="M0-23L23 0 0 23 -23 0Z" stroke="white" stroke-width="3"/>
+    <use href="#led"/>
+  </g>
+</svg>

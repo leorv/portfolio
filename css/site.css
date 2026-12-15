@@ -555,8 +555,8 @@
   object-position: top;
 }
 
-.plate-drawing,
-.plate-drawing::after,
+.plate-digital,
+.plate-digital > *,
 .plate-plan,
 .plate-control {
   position: absolute;
@@ -565,25 +565,37 @@
   height: 100%;
 }
 
-.plate-drawing {
+.plate-digital {
   clip-path: inset(0 0 0 var(--cut));
-  background: #0d2425;
-}
-
-.plate-filters {
-  position: absolute;
-}
-
-.plate-drawing img {
-  filter: url(#engraving);
-}
-
-.plate-drawing::after {
-  content: "";
   background:
-    linear-gradient(#bbf4df22 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, #bbf4df22 1px, transparent 1px) 0 0 / 24px 24px,
-    repeating-linear-gradient(135deg, #00161255 0 1px, transparent 1px 3px);
+    radial-gradient(ellipse 48% 44% at 39% 28%, #40e8ad75, transparent),
+    radial-gradient(ellipse 40% 52% at 65% 50%, #44d9c95e, transparent),
+    linear-gradient(164deg, #061c1d, #07302a 54%, #07101c);
+}
+
+.plate-circuits {
+  top: 2.5%;
+  background: url("../assets/img/portrait-circuits.svg") center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  opacity: .58;
+}
+
+.plate-rain.is-running ~ .plate-circuits::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: brightness(1.6) drop-shadow(0 0 3px #34ffa9);
+  mask:
+    linear-gradient(115deg, transparent 43%, black 49%, transparent 50%) 100% 0 / 200% 100%,
+    linear-gradient(-115deg, transparent 43%, black 49%, transparent 50%) 0 0 / 200% 100%;
+  animation: circuit-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes circuit-pulse {
+  0% { mask-position: 100% 0, 0 0; opacity: 0; }
+  20%, 54% { opacity: 1; }
+  72%, 100% { mask-position: 20% 0, 80% 0; opacity: 0; }
 }
 
 .plate-plan {
@@ -640,9 +652,16 @@
   position: absolute;
   inset: 0 auto 0 var(--cut);
   width: 1px;
-  background: #ffdf9c;
-  box-shadow: 0 0 8px #ffbc54, 4px 0 22px 3px #ffbc5466;
+  background: #e4fff1;
+  box-shadow: 0 0 5px #69fff1, 3px 0 12px 2px #00ff8e80;
   opacity: 0;
+}
+
+.plate-scan::before {
+  content: "";
+  position: absolute;
+  inset: 0 -13px;
+  background: radial-gradient(ellipse 14px 85px at 50% var(--level, 50%), #d5ffeba1, transparent);
 }
 
 .plate-scan::after {
@@ -652,8 +671,9 @@
   top: var(--level, 50%);
   width: 9px;
   height: 9px;
-  border: 1px solid var(--brass-hi);
-  background: var(--ink);
+  border: 1px solid white;
+  background: #00ff99;
+  box-shadow: 0 0 10px #00ff99;
   transform: translateY(-50%) rotate(45deg);
 }
 
@@ -663,6 +683,10 @@
   padding: 18% 22% 8% 6%;
   background: linear-gradient(transparent, #090c0ec7 61%, #090c0efa);
   pointer-events: none;
+}
+
+.is-scanning .plate-title {
+  background: linear-gradient(transparent 22%, #090c0ec7 61%, #090c0efa);
 }
 
 .caption-name {
@@ -706,7 +730,12 @@
 
 .plate-readout {
   display: none;
-  color: var(--brass-hi);
+  color: #7dffc5;
+}
+
+.is-scanning .plate-layers,
+.is-scanning .plate-signal {
+  color: #7dffc5;
 }
 
 .is-scanning .plate-rev {
@@ -730,11 +759,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .plate-drawing {
+  .plate-digital {
     transition: clip-path .55s var(--ease);
   }
 
-  .is-scanning .plate-drawing {
+  .is-scanning .plate-digital {
     transition: none;
   }
 }
